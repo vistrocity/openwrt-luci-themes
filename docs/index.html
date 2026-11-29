@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuCI themes for OpenWrt</title>
+<meta name="description" content="Custom themes for the OpenWrt LuCI web interface. Try them live in the browser, then install one with a single line. New themes every Friday.">
+<meta property="og:title" content="LuCI themes for OpenWrt">
+<meta property="og:description" content="Try every theme live in your browser, then install it on your router with one line. New themes every Friday.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/cover.jpg">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="preview/radar/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#themes">Skip to themes</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="LuCI themes, top of page"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main">
+    <a href="#themes">Themes</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a>
+    <button class="icon-btn" id="mode" type="button" aria-label="Switch between light and dark page" title="Light / dark"><span aria-hidden="true" id="mode-ico">☾</span></button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span id="count">32</span> themes · new ones every Friday</p>
+    <h1>Make your router's admin page <em>look like something.</em></h1>
+    <p class="lede">Custom themes for the OpenWrt LuCI web interface. Try each one live below, then put it on your router with a single line.</p>
+    <div class="cta">
+      <a class="btn primary" href="#themes">Browse the themes</a>
+      <button class="btn" id="surprise" type="button">Surprise me</button>
+    </div>
+    <p class="drop" id="drop" aria-live="polite"></p>
+  </div>
+  <div class="hero-stage" aria-label="Live preview of a theme, cycling through the collection">
+    <div class="device">
+      <div class="bar"><i></i><i></i><i></i><span id="hero-url">router.lan/cgi-bin/luci</span></div>
+      <div class="screen" id="hero-screen"><iframe id="hero-frame" title="Theme preview" sandbox="allow-scripts" tabindex="-1" loading="lazy"></iframe></div>
+    </div>
+    <div class="stage-ctl">
+      <button class="icon-btn" id="hero-prev" type="button" aria-label="Previous theme">‹</button>
+      <button class="stage-name" id="hero-name" type="button">Theme</button>
+      <button class="icon-btn" id="hero-next" type="button" aria-label="Next theme">›</button>
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Pause cycling" aria-pressed="false">❚❚</button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="themes" aria-labelledby="g-h">
+  <div class="sec-head">
+    <h2 id="g-h">The themes</h2>
+    <p>Click one to open a live preview with desktop, tablet and phone widths. Tap the star to add it to your shortlist.</p>
+  </div>
+  <div class="tools">
+    <label class="search"><span class="sr">Search themes</span><input id="q" type="search" placeholder="Search: terminal, paper, dark, green…" autocomplete="off"></label>
+    <div class="chips" id="chips-mode" role="group" aria-label="Filter by colour"></div>
+    <div class="chips" id="chips-vibe" role="group" aria-label="Filter by style"></div>
+    <label class="sort"><span class="sr">Sort</span>
+      <select id="sort"><option value="new">Newest first</option><option value="az">A to Z</option><option value="rand">Shuffled</option></select></label>
+  </div>
+  <p class="result" id="result" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+  <p class="empty" id="empty" hidden>Nothing matches that. <button class="link" id="reset" type="button">Clear filters</button></p>
+</section>
+
+<section class="install" id="install" aria-labelledby="i-h">
+  <div class="sec-head">
+    <h2 id="i-h">Install in one line</h2>
+    <p>On the router, over SSH as root. Pick a theme and copy the command.</p>
+  </div>
+  <div class="builder">
+    <label class="field"><span>Theme</span><select id="pick"></select></label>
+    <div class="cmd"><code id="cmd"></code><button class="btn small" id="copy" type="button">Copy</button></div>
+  </div>
+  <ol class="steps">
+    <li><strong>SSH in</strong><span><code>ssh root@192.168.1.1</code> (use your router's address).</span></li>
+    <li><strong>Run the command</strong><span>It downloads the theme from GitHub, installs it and switches LuCI to it.</span></li>
+    <li><strong>Hard-refresh</strong><span>Ctrl+Shift+R in the browser. Change or undo it any time under <b>System → System → Language and Style</b>.</span></li>
+  </ol>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="f-h">
+  <div class="sec-head"><h2 id="f-h">Questions</h2></div>
+  <details><summary>Which OpenWrt versions work?</summary><p>The themes target the ucode-based LuCI of current OpenWrt (25.12). For routers still on LuCI 21.02, a separate port of the 16 launch themes exists: see <a href="https://drordvash.github.io/openwrt-21.02-themes/" rel="noopener">DrorDvash's 21.02 playground</a>.</p></details>
+  <details><summary>Is it safe? What does the installer do?</summary><p>It copies the theme's CSS and templates onto the router and sets one LuCI option (<code>luci.main.mediaurlbase</code>). Every theme is checked by an audit script: no network calls, no storage, no <code>eval</code>, no external URLs in theme scripts. The installer is a short shell script you can read in the repo before running it.</p></details>
+  <details><summary>How do I go back to the default?</summary><p>Open <b>System → System → Language and Style</b> and pick the stock theme. Nothing else is changed.</p></details>
+  <details><summary>Are the previews real?</summary><p>They are live pages using each theme's actual stylesheet, filled with made-up data. Nothing is read from a router.</p></details>
+  <details><summary>Can I request or contribute a theme?</summary><p>Yes: open an issue or a pull request on <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a>. The rule for every theme is a real redesign (not a recolour), its own logo, no third-party brands or characters, and it has to stay usable on a phone.</p></details>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p>
+</footer>
+
+<div class="tray" id="tray" hidden>
+  <div class="tray-in">
+    <div class="tray-text"><strong id="tray-n">0</strong> in your shortlist: <span id="tray-names"></span></div>
+    <div class="tray-cmd"><code id="tray-cmd"></code></div>
+    <button class="btn small" id="tray-copy" type="button">Copy command</button>
+    <button class="btn small ghost" id="tray-clear" type="button">Clear</button>
+  </div>
+</div>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-head">
+    <div class="v-title"><h3 id="v-title">Theme</h3><span class="badge" id="v-mode"></span><span class="badge alt" id="v-vibe"></span></div>
+    <div class="v-nav">
+      <button class="icon-btn" id="v-prev" type="button" aria-label="Previous theme (left arrow)">‹</button>
+      <button class="icon-btn" id="v-next" type="button" aria-label="Next theme (right arrow)">›</button>
+      <button class="icon-btn" id="v-close" type="button" aria-label="Close (Esc)">✕</button>
+    </div>
+  </div>
+  <p class="v-blurb" id="v-blurb"></p>
+  <div class="v-ctl">
+    <div class="seg" id="v-page" role="group" aria-label="Page"><button type="button" data-v="overview" aria-pressed="true">Overview</button><button type="button" data-v="settings" aria-pressed="false">Settings</button></div>
+    <div class="seg" id="v-dev" role="group" aria-label="Device width"><button type="button" data-w="1280" aria-pressed="true">Desktop</button><button type="button" data-w="820" aria-pressed="false">Tablet</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
+    <button class="btn small ghost" id="v-star" type="button" aria-pressed="false">☆ Shortlist</button>
+  </div>
+  <div class="v-stage" id="v-stage"><iframe id="v-frame" title="Live theme preview" sandbox="allow-scripts"></iframe></div>
+  <div class="v-foot">
+    <div class="cmd"><code id="v-cmd"></code><button class="btn small" id="v-copy" type="button">Copy</button></div>
+    <a class="btn small ghost" id="v-src" href="#" rel="noopener">Source</a>
+  </div>
+</dialog>
+
+<script src="assets/themes.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
