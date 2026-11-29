@@ -17,4 +17,5 @@ a Friday-morning task merges it unless the owner has commented to stop it. Tags 
 5. `tools/check-theme.sh <slugs> --qa`, look at `/tmp/owt-qa/<slug>-*-phone.png`, fix findings.
 6. `tools/screenshots.sh <slugs>` and view the desktop JPGs; `tools/test-install.sh <slugs>`.
 7. Write `releases/<date>/RELEASE_NOTES.md` (copy the last one), update `BACKLOG.md` (move the four to Built; if fewer than 8 Proposed remain, add 8 more ideas).
-8. Commit (never commit Reddit drafts or any outreach text), push, open a PR with previews. `main` is protected: merge via PR only (squash).
+8. Run `node tools/build-site.js` to refresh the GitHub Pages site (`docs/preview/`, `docs/assets/themes.js`). Include the changes in the PR. Add a vibe for each new theme in the `VIBE` map at the top of that script (unlisted slugs fall back to "Modern & playful").
+9. Commit (never commit Reddit drafts or any outreach text), push, open a PR with previews. `main` is protected: merge via PR only (squash).

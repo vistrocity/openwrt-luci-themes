@@ -13,6 +13,8 @@ Install any of them on a router with one line.
 
 </div>
 
+**[Try every theme live in your browser →](https://vistrocity.github.io/openwrt-luci-themes/)**
+
 > Every screenshot below is rendered from a mock page filled with made-up data, so nothing here comes from a real router.
 
 ## Quick start
