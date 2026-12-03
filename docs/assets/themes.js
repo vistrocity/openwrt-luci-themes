@@ -319,6 +319,46 @@ window.THEMES = [
   "date": "2026-11-27",
   "sidebar": false,
   "clock": true
+ },
+ {
+  "slug": "greenhouse",
+  "name": "Greenhouse",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Victorian glasshouse: white iron mullions, condensation-green panes, terracotta pot accents and fern line art",
+  "date": "2026-12-04",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "terrazzo",
+  "name": "Terrazzo",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Speckled terrazzo floor: pastel marble chips, rounded poured slabs and chunky soft shadows",
+  "date": "2026-12-04",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "lighthouse",
+  "name": "Lighthouse",
+  "mode": "Dark",
+  "vibe": "Modern & playful",
+  "blurb": "Night watch on the coast: navy and white stripes, rope borders, a brass lamp and lifebuoy badges",
+  "date": "2026-12-04",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "botanical",
+  "name": "Botanical",
+  "mode": "Light",
+  "vibe": "Paper & print",
+  "blurb": "Herbarium plates: pressed-leaf line art, sage on ivory, taped specimen sheets and italic Latin-style labels",
+  "date": "2026-12-04",
+  "sidebar": false,
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];
