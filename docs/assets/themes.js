@@ -359,6 +359,46 @@ window.THEMES = [
   "date": "2026-12-04",
   "sidebar": false,
   "clock": true
+ },
+ {
+  "slug": "arcade",
+  "name": "Arcade",
+  "mode": "Dark",
+  "vibe": "Retro tech",
+  "blurb": "Cabinet marquee: dark purple, neon tube outlines, a row of marquee bulbs and chunky pixel-style caps",
+  "date": "2026-12-11",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "letterpress",
+  "name": "Letterpress",
+  "mode": "Light",
+  "vibe": "Paper & print",
+  "blurb": "Deep-debossed ivory card stock: one colour of ink, ornamental double rules and wide-tracked capitals",
+  "date": "2026-12-11",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "tidepool",
+  "name": "Tidepool",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Rock-pool calm: soft aqua gradients, pebble-shaped cards, wavy dividers and a wave-edge header",
+  "date": "2026-12-11",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "brutalist",
+  "name": "Brutalist",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes",
+  "date": "2026-12-11",
+  "sidebar": false,
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];

@@ -17,10 +17,6 @@ Empty. The next batch comes from the Proposed ideas below once approved.
 
 | # | Slug | Idea |
 |---|------|------|
-| 17 | arcade | Cabinet marquee: dark purple, neon tube outlines, chunky pixel-style headings (original art only) |
-| 18 | letterpress | Deep-debossed ivory card, single-colour ink, ornamental rules, wide-tracked caps |
-| 19 | tidepool | Soft aqua gradients, rounded pebble cards, wave-edge dividers, calm low contrast-safe palette |
-| 20 | brutalist | Raw concrete greys, oversized mono type, hard offsets, hazard-stripe accents |
 | 21 | origami | Folded paper: creased facets, pastel washi tones, diagonal fold shadows, crisp paper-edge cards |
 | 22 | woodshop | Workbench pegboard: pine grain, tool-outline hooks, pencil-mark labels, tape-measure meters |
 | 23 | kiln | Glazed ceramic tiles: speckled stoneware, drip-glaze edges, cobalt and celadon, fired-clay footers |
@@ -44,4 +40,5 @@ Batch 2 (Fri 6 Nov 2026, tag `v2026.11.06`): ledger, bauhaus, cockpit, cassette.
 Batch 3 (Fri 20 Nov 2026, tag `v2026.11.20`): radar (first sidebar layout), newsprint, typewriter, pcb.
 Batch 4 (Fri 27 Nov 2026): seismograph, apothecary, atomic, observatory.
 Batch 5 (Fri 4 Dec 2026): greenhouse, terrazzo, lighthouse, botanical.
+Batch 6 (Fri 11 Dec 2026): arcade, letterpress, tidepool, brutalist.
 Launch (Tue 27 Oct): the original 16.
