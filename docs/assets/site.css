@@ -152,3 +152,6 @@ dialog::backdrop{background:rgba(4,6,10,.72);backdrop-filter:blur(3px)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.001ms!important;animation:none!important}
 }
+
+.badge.js{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.v-js{margin:0;font-size:14px;color:var(--dim)}.v-js code{background:var(--bg);padding:1px 6px;border-radius:5px}

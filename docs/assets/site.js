@@ -12,8 +12,9 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function one(slug) { return 'wget -qO- ' + RAW + ' | sh -s ' + slug; }
-  function many(list) { return list.length === 1 ? one(list[0]) : 'for t in ' + list.join(' ') + '; do wget -qO- ' + RAW + ' | sh -s "$t"; done'; }
+  function flag(slug) { return by[slug] && by[slug].js === 'live' ? ' --js' : ''; }
+  function one(slug) { return 'wget -qO- ' + RAW + ' | sh -s ' + slug + flag(slug); }
+  function many(list) { var f = list.some(function (s) { return flag(s); }) ? ' --js' : ''; return list.length === 1 ? one(list[0]) : 'for t in ' + list.join(' ') + '; do wget -qO- ' + RAW + ' | sh -s "$t"' + f + '; done'; }
   function copy(text, btn, label) {
     function done() { if (!btn) return; var o = label || btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); }
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else fallback();
@@ -49,7 +50,7 @@
   $('tray-clear').addEventListener('click', function () { list = []; store('owt-list', '[]'); syncList(); });
 
   /* ---------- gallery ---------- */
-  var F = { mode: '', vibe: '', q: '' }, sortMode = 'new', order = shuffle(T.map(function (t) { return t.slug; }));
+  var F = { mode: '', vibe: '', js: '', q: '' }, sortMode = 'new', order = shuffle(T.map(function (t) { return t.slug; }));
   function chips(host, items, key) {
     items.forEach(function (it) {
       var b = el('button', 'chip', esc(it[1])); b.type = 'button'; b.setAttribute('aria-pressed', it[0] === F[key]); b.dataset.v = it[0];
@@ -59,9 +60,10 @@
   }
   chips($('chips-mode'), [['', 'All']].concat(['Light', 'Dark', 'Auto'].map(function (m) { return [m, m]; })), 'mode');
   chips($('chips-vibe'), [['', 'Every style']].concat(VIBES.map(function (v) { return [v, v]; })), 'vibe');
+  chips($('chips-js'), [['', 'Any scripts'], ['none', 'No JS'], ['js', 'With JS']], 'js');
   $('q').addEventListener('input', function () { F.q = this.value.trim().toLowerCase(); render(); });
   $('sort').addEventListener('change', function () { sortMode = this.value; if (sortMode === 'rand') order = shuffle(order); render(); });
-  $('reset').addEventListener('click', function () { F = { mode: '', vibe: '', q: '' }; $('q').value = ''; document.querySelectorAll('.chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.v === ''); }); render(); });
+  $('reset').addEventListener('click', function () { F = { mode: '', vibe: '', js: '', q: '' }; $('q').value = ''; document.querySelectorAll('.chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.v === ''); }); render(); });
 
   var shown = [];
   function visible() {
@@ -69,7 +71,9 @@
     var a = T.filter(function (t) {
       if (F.mode && t.mode !== F.mode) return false;
       if (F.vibe && t.vibe !== F.vibe) return false;
-      var hay = (t.name + ' ' + t.slug + ' ' + t.blurb + ' ' + t.mode + ' ' + t.vibe + (t.sidebar ? ' sidebar menu' : '')).toLowerCase();
+      if (F.js === 'none' && t.js !== 'none') return false;
+      if (F.js === 'js' && t.js === 'none') return false;
+      var hay = (t.name + ' ' + t.slug + ' ' + t.blurb + ' ' + t.mode + ' ' + t.vibe + (t.sidebar ? ' sidebar menu' : '') + (t.js !== 'none' ? ' js javascript script' : '')).toLowerCase();
       return toks.every(function (k) { return hay.indexOf(k) >= 0; });
     });
     if (sortMode === 'az') a.sort(function (x, y) { return x.name.localeCompare(y.name); });
@@ -77,13 +81,14 @@
     else a.sort(function (x, y) { return y.date === x.date ? T.indexOf(x) - T.indexOf(y) : (y.date > x.date ? 1 : -1); });
     return a;
   }
+  function jsBadge(t) { return t.js === 'none' ? '' : '<span class="badge js" title="' + esc(t.jsNote) + '">' + (t.js === 'live' ? 'JS · live' : 'JS') + '</span>'; }
   function card(t) {
     var li = el('li', 'card');
     var open = el('button', 'open'); open.type = 'button'; open.setAttribute('aria-label', 'Open live preview of ' + t.name);
     open.innerHTML = '<span class="shot"><img src="screenshots/' + t.slug + '-overview.jpg" alt="' + esc(t.name) + ' theme, overview page" width="1280" height="760" loading="lazy">' +
       '<img class="b" src="screenshots/' + t.slug + '-settings.jpg" alt="" width="1280" height="760" loading="lazy"></span>' +
       '<span class="meta"><h3>' + esc(t.name) + (t.date === newest ? ' <span class="badge new">New</span>' : '') + '</h3><p>' + esc(t.blurb) + '</p>' +
-      '<span class="tags"><span class="badge">' + esc(t.mode) + '</span><span class="badge alt">' + esc(t.vibe) + '</span>' + (t.sidebar ? '<span class="badge alt">Sidebar</span>' : '') + '</span></span>';
+      '<span class="tags"><span class="badge">' + esc(t.mode) + '</span><span class="badge alt">' + esc(t.vibe) + '</span>' + (t.sidebar ? '<span class="badge alt">Sidebar</span>' : '') + jsBadge(t) + '</span></span>';
     open.addEventListener('click', function () { openViewer(t.slug); });
     var st = el('button', 'star', '☆'); st.type = 'button'; st.dataset.s = t.slug;
     st.addEventListener('click', function (e) { e.stopPropagation(); toggle(t.slug); });
@@ -110,7 +115,9 @@
   function loadViewer() {
     var t = by[cur]; if (!t) return;
     $('v-title').textContent = t.name; $('v-mode').textContent = t.mode; $('v-vibe').textContent = t.vibe; $('v-blurb').textContent = t.blurb;
-    $('v-cmd').textContent = one(t.slug); $('v-src').href = REPO + '/tree/main/themes/luci-theme-' + t.slug; $('v-src').textContent = 'View source';
+    $('v-cmd').textContent = one(t.slug);
+    var vj = $('v-js'); vj.hidden = t.js === 'none';
+    if (t.js !== 'none') vj.innerHTML = '<span class="badge js">' + (t.js === 'live' ? 'JS · live' : 'JS') + '</span> ' + esc(t.jsNote) + (t.js === 'live' ? ' Reads live router data (read-only) and needs <code>--js</code> to install.' : ' Audited: no network, storage or eval.'); $('v-src').href = REPO + '/tree/main/themes/luci-theme-' + t.slug; $('v-src').textContent = 'View source';
     vf.src = 'preview/' + t.slug + '/' + vPage + '.html'; fitViewer(); syncList();
   }
   function fitViewer() { fitFrame(vf, stage, vW); }

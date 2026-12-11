@@ -172,6 +172,18 @@ A theme is more than CSS: each one ships a small menu script, a login-page scrip
 
 The only thing that touches the network is the top-level `install.sh`, which downloads this repository from GitHub; read it before running it. The audit is a pattern scan, not a formal review, and the code is small enough to read yourself.
 
+## JavaScript in themes
+
+Most themes are pure CSS. Three tiers, shown as a badge on the [site](https://vistrocity.github.io/openwrt-luci-themes/) and recorded in `tools/js-tiers.txt`:
+
+| Tier | Meaning |
+|------|---------|
+| *(none)* | CSS and templates only |
+| `JS` | A small cosmetic script (dial gauges, time-of-day palette). Audited: no network calls, no storage, no `eval`, no external URLs |
+| `JS · live` | Reads live router data through LuCI's own logged-in session, read-only. The installer asks for `--js`: `sh install.sh <theme> --js` |
+
+Theme scripts run with your admin rights, so read a script before you install it. They live in each theme's `ucode/template/themes/<theme>/*.ut` and `htdocs/luci-static/`.
+
 ## Older LuCI (21.02)
 
 These themes need the ucode LuCI of recent OpenWrt. For routers still on LuCI 21.02 (for example GL.iNet 4.x firmware), the 16 launch themes have been ported by [DrorDvash](https://github.com/DrorDvash/openwrt-21.02-themes), with a [browser playground](https://drordvash.github.io/openwrt-21.02-themes/). It is a separate project: report problems on 21.02 there.

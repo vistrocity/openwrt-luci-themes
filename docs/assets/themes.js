@@ -8,6 +8,8 @@ window.THEMES = [
   "blurb": "Server-rack faceplates with mounting ears, 1U/2U labels and status LEDs.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -18,6 +20,8 @@ window.THEMES = [
   "blurb": "White linework on blueprint blue: drafting grid, hatched meters, FIG. numbering.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -28,6 +32,8 @@ window.THEMES = [
   "blurb": "80s TV text: pure black, the eight TV colours, block-graphic bars.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -38,6 +44,8 @@ window.THEMES = [
   "blurb": "Deep-sea gradient, glass panels and slowly rising bubbles.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -48,6 +56,8 @@ window.THEMES = [
   "blurb": "Slate and teal, rounded cards. The calm all-rounder.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": false
  },
  {
@@ -58,6 +68,8 @@ window.THEMES = [
   "blurb": "Glassmorphism: frosted cards over a violet and cyan gradient.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": false
  },
  {
@@ -68,6 +80,8 @@ window.THEMES = [
   "blurb": "Sci-fi HUD in amber and cyan with corner brackets, segmented meters and a live clock.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -78,6 +92,8 @@ window.THEMES = [
   "blurb": "Green-phosphor CRT with scanlines, a root@host prompt and [ bracketed ] buttons.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -88,6 +104,8 @@ window.THEMES = [
   "blurb": "Neon outrun: striped sun, perspective grid floor, glowing panels.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -98,6 +116,8 @@ window.THEMES = [
   "blurb": "Pixel-RPG game menus with notched borders and health-bar meters.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -108,6 +128,8 @@ window.THEMES = [
   "blurb": "Changes palette with the local time: dawn, day, dusk, night.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "light",
+  "jsNote": "Picks its palette from the time of day.",
   "clock": true
  },
  {
@@ -118,6 +140,8 @@ window.THEMES = [
   "blurb": "Cream paper, thick black outlines, hard shadows, buttons that press down.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -128,6 +152,8 @@ window.THEMES = [
   "blurb": "E-ink / printed page: book serif, hairline rules, one red accent.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -138,6 +164,8 @@ window.THEMES = [
   "blurb": "90s desktop: bevelled windows, navy title bars, blue-block meters.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -148,6 +176,8 @@ window.THEMES = [
   "blurb": "Washi paper, brush-stroke rules, a red seal, lots of whitespace.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -158,6 +188,8 @@ window.THEMES = [
   "blurb": "Sepia sea-chart with contour rings and a compass rose.",
   "date": "2026-10-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -168,6 +200,8 @@ window.THEMES = [
   "blurb": "Four-shade green LCD in a dark casing: chunky pixel-style text, dithered title bars, keycap buttons that sink.",
   "date": "2026-10-30",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -178,6 +212,8 @@ window.THEMES = [
   "blurb": "Glowing orange digits on dark brass: engraved plates with rivets, glass-tube meters, a flickering tube clock.",
   "date": "2026-10-30",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -188,6 +224,8 @@ window.THEMES = [
   "blurb": "A transit map: the menu is a set of coloured lines with station dots, sections hang off a route line, meters end in a station.",
   "date": "2026-10-30",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -198,6 +236,8 @@ window.THEMES = [
   "blurb": "Matte slate with chalk lettering: hand-drawn wobbly boxes, chalk-stroke meters, a wooden rail and ledge.",
   "date": "2026-10-30",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -208,6 +248,8 @@ window.THEMES = [
   "blurb": "Green-bar accounting paper: tractor-feed edges, ruled columns, typewriter type and rubber-stamp labels.",
   "date": "2026-11-06",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -218,6 +260,8 @@ window.THEMES = [
   "blurb": "Flat primaries on warm paper: heavy geometric type, a hard grid, black frames and circle, square and triangle markers.",
   "date": "2026-11-06",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -228,6 +272,8 @@ window.THEMES = [
   "blurb": "Night-flight instrument panel: black glass, amber and green glow, bezel frames with screws, annunciator labels and round dial meters.",
   "date": "2026-11-06",
   "sidebar": false,
+  "js": "light",
+  "jsNote": "Reads the progress bars and turns them into dial gauges.",
   "clock": true
  },
  {
@@ -238,6 +284,8 @@ window.THEMES = [
   "blurb": "A hi-fi tape deck: brushed metal, a tape window on every panel, VU-scale meters with a needle and rocker-switch buttons.",
   "date": "2026-11-06",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -248,6 +296,8 @@ window.THEMES = [
   "blurb": "A phosphor scope with a left range rail: green on black, range rings, corner brackets, blip labels and a sweep that stops for reduced motion.",
   "date": "2026-11-20",
   "sidebar": true,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -258,6 +308,8 @@ window.THEMES = [
   "blurb": "A broadsheet front page: masthead with double rules, section tabs, headline serif, drop caps, column rules and halftone shading.",
   "date": "2026-11-20",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -268,6 +320,8 @@ window.THEMES = [
   "blurb": "Cream stock in the carriage: monospace throughout, ink-ribbon black and red, bracketed keys, underscore fields and a blinking caret.",
   "date": "2026-11-20",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -278,6 +332,8 @@ window.THEMES = [
   "blurb": "A solder-green board: copper-edged panels with corner vias, silkscreen reference labels, gold pad meters and a connector strip.",
   "date": "2026-11-20",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -288,6 +344,8 @@ window.THEMES = [
   "blurb": "Paper chart recorder: ruled chart paper, a time scale down the edge, pen-arm headings and ink-trace meters",
   "date": "2026-11-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -298,6 +356,8 @@ window.THEMES = [
   "blurb": "Pharmacy drawer labels: cream cartridge labels with double rules, small caps, amber glass vial meters on cork",
   "date": "2026-11-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -308,6 +368,8 @@ window.THEMES = [
   "blurb": "Mid-century modern: boomerang-cut cards, starburst bullets, teal, mustard and walnut on warm cream",
   "date": "2026-11-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -318,6 +380,8 @@ window.THEMES = [
   "blurb": "Star chart under the dome: deep indigo sky, brass dial rings, constellation line work and serif italics",
   "date": "2026-11-27",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -328,6 +392,8 @@ window.THEMES = [
   "blurb": "Victorian glasshouse: white iron mullions, condensation-green panes, terracotta pot accents and fern line art",
   "date": "2026-12-04",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -338,6 +404,8 @@ window.THEMES = [
   "blurb": "Speckled terrazzo floor: pastel marble chips, rounded poured slabs and chunky soft shadows",
   "date": "2026-12-04",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -348,6 +416,8 @@ window.THEMES = [
   "blurb": "Night watch on the coast: navy and white stripes, rope borders, a brass lamp and lifebuoy badges",
   "date": "2026-12-04",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -358,6 +428,8 @@ window.THEMES = [
   "blurb": "Herbarium plates: pressed-leaf line art, sage on ivory, taped specimen sheets and italic Latin-style labels",
   "date": "2026-12-04",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -368,6 +440,8 @@ window.THEMES = [
   "blurb": "Cabinet marquee: dark purple, neon tube outlines, a row of marquee bulbs and chunky pixel-style caps",
   "date": "2026-12-11",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -378,6 +452,8 @@ window.THEMES = [
   "blurb": "Deep-debossed ivory card stock: one colour of ink, ornamental double rules and wide-tracked capitals",
   "date": "2026-12-11",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -388,6 +464,8 @@ window.THEMES = [
   "blurb": "Rock-pool calm: soft aqua gradients, pebble-shaped cards, wavy dividers and a wave-edge header",
   "date": "2026-12-11",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  },
  {
@@ -398,6 +476,8 @@ window.THEMES = [
   "blurb": "Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes",
   "date": "2026-12-11",
   "sidebar": false,
+  "js": "none",
+  "jsNote": "",
   "clock": true
  }
 ];

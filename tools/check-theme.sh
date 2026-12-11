@@ -47,6 +47,7 @@ PY
 	grep -q "luci.themes.[A-Za-z0-9]*=/luci-static/$t" "$d/install.sh" || bad "install.sh does not register /luci-static/$t"
 	grep -q "^THEMES=.*\b$t\b" "$ROOT/install.sh" || bad "not listed in top-level install.sh (run tools/new-theme.sh --sync)"
 	grep -q "^$t	" "$ROOT/tools/themes.tsv" || bad "not in tools/themes.tsv"
+	python3 "$ROOT/tools/js-tier.py" --check >/dev/null || bad "tools/js-tiers.txt out of date (run tools/js-tier.py)"
 	grep -q "const darkpref = '\(true\|false\)'" "$d/ucode/template/themes/$t/header.ut" || bad "header.ut darkpref missing"
 	grep -q "hdr-clock" "$d/ucode/template/themes/$t/header.ut" || echo "  note: header.ut has no hdr-clock (fine for legacy themes; the mock-page clock is skipped)"
 	python3 - "$d/ucode/template/themes/$t" <<'PY' || FAIL=1
