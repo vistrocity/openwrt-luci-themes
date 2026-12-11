@@ -111,7 +111,7 @@ window.THEMES = [
   "clock": true
  },
  {
-  "slug": "brutal",
+  "slug": "neobrutalism",
   "name": "Neobrutalism",
   "mode": "Light",
   "vibe": "Modern & playful",
