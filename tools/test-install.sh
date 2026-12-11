@@ -34,5 +34,13 @@ for t in "$@"; do
 	grep -q "commit luci" "$UCI_LOG" || { echo "  FAIL uci commit missing"; RC=1; }
 	cmp -s "$ROOT/themes/luci-theme-$t/htdocs/luci-static/$t/cascade.css" "/www/luci-static/$t/cascade.css" || { echo "  FAIL installed css differs from repo"; RC=1; }
 done
+# JS gate: pretend the first theme is a "live" JS theme in the downloaded copy
+T1="$1"
+printf '%s\t%s\t%s\n' "$T1" live "Test note." > "$W/pack/openwrt-luci-themes-test/tools/js-tiers.txt"
+tar -czf "$W/repo-live.tgz" -C "$W/pack" openwrt-luci-themes-test
+echo "-- live JS theme must be refused without --js:"
+OWT_TARBALL="$W/repo-live.tgz" sh "$ROOT/install.sh" "$T1" >/dev/null 2>&1 && { echo "  FAIL installed live theme without --js"; RC=1; } || echo "  ok"
+echo "-- ...and installed with --js:"
+OWT_TARBALL="$W/repo-live.tgz" sh "$ROOT/install.sh" "$T1" --js >/dev/null 2>&1 && echo "  ok" || { echo "  FAIL --js install failed"; RC=1; }
 echo "-- bad theme name must be refused:"; sh "$ROOT/install.sh" nope >/dev/null 2>&1 && { echo "  FAIL accepted unknown theme"; RC=1; } || echo "  ok"
 [ $RC = 0 ] && echo "INSTALL TEST OK" || { echo "INSTALL TEST FAILED"; exit 1; }

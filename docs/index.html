@@ -61,6 +61,7 @@
     <label class="search"><span class="sr">Search themes</span><input id="q" type="search" placeholder="Search: terminal, paper, dark, green…" autocomplete="off"></label>
     <div class="chips" id="chips-mode" role="group" aria-label="Filter by colour"></div>
     <div class="chips" id="chips-vibe" role="group" aria-label="Filter by style"></div>
+    <div class="chips" id="chips-js" role="group" aria-label="Filter by JavaScript"></div>
     <label class="sort"><span class="sr">Sort</span>
       <select id="sort"><option value="new">Newest first</option><option value="az">A to Z</option><option value="rand">Shuffled</option></select></label>
   </div>
@@ -90,6 +91,7 @@
   <details><summary>Which OpenWrt versions work?</summary><p>The themes target the ucode-based LuCI of current OpenWrt (25.12). For routers still on LuCI 21.02, a separate port of the 16 launch themes exists: see <a href="https://drordvash.github.io/openwrt-21.02-themes/" rel="noopener">DrorDvash's 21.02 playground</a>.</p></details>
   <details><summary>Is it safe? What does the installer do?</summary><p>It copies the theme's CSS and templates onto the router and sets one LuCI option (<code>luci.main.mediaurlbase</code>). Every theme is checked by an audit script: no network calls, no storage, no <code>eval</code>, no external URLs in theme scripts. The installer is a short shell script you can read in the repo before running it.</p></details>
   <details><summary>How do I go back to the default?</summary><p>Open <b>System → System → Language and Style</b> and pick the stock theme. Nothing else is changed.</p></details>
+  <details><summary>What does the JS badge mean?</summary><p>Most themes are pure CSS. A theme with the <b>JS</b> badge also ships a small script (for example dial gauges or a time-of-day palette). Scripts run in your logged-in admin session, so every one is checked by an audit script: no network calls, no storage, no <code>eval</code>, no external URLs. Themes tagged <b>JS · live</b> additionally read live router data (read-only, through LuCI's own session) and need an explicit <code>--js</code> flag to install. If you'd rather keep it CSS-only, use the "No JS" filter.</p></details>
   <details><summary>Are the previews real?</summary><p>They are live pages using each theme's actual stylesheet, filled with made-up data. Nothing is read from a router.</p></details>
   <details><summary>Can I request or contribute a theme?</summary><p>Yes: open an issue or a pull request on <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a>. The rule for every theme is a real redesign (not a recolour), its own logo, no third-party brands or characters, and it has to stay usable on a phone.</p></details>
 </section>
@@ -118,6 +120,7 @@
     </div>
   </div>
   <p class="v-blurb" id="v-blurb"></p>
+  <p class="v-js" id="v-js" hidden></p>
   <div class="v-ctl">
     <div class="seg" id="v-page" role="group" aria-label="Page"><button type="button" data-v="overview" aria-pressed="true">Overview</button><button type="button" data-v="settings" aria-pressed="false">Settings</button></div>
     <div class="seg" id="v-dev" role="group" aria-label="Device width"><button type="button" data-w="1280" aria-pressed="true">Desktop</button><button type="button" data-w="820" aria-pressed="false">Tablet</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>

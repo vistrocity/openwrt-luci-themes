@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install a theme from GitHub straight onto an OpenWrt router.
 #
-#   sh install.sh <theme>
+#   sh install.sh <theme> [--js]
 #   themes: rack blueprint teletext aquarium obsidian glass mission terminal synthwave pixel circadian neobrutalism paper retro sumie topo handheld nixie subway chalkboard ledger bauhaus cockpit cassette radar newsprint typewriter pcb seismograph apothecary atomic observatory greenhouse terrazzo lighthouse botanical arcade letterpress tidepool brutalist
 #
 # Public repo:
@@ -12,7 +12,14 @@
 #   OWT_TARBALL=<file>      use a local repo tarball instead of downloading (offline installs, testing)
 set -e
 THEMES="rack blueprint teletext aquarium obsidian glass mission terminal synthwave pixel circadian neobrutalism paper retro sumie topo handheld nixie subway chalkboard ledger bauhaus cockpit cassette radar newsprint typewriter pcb seismograph apothecary atomic observatory greenhouse terrazzo lighthouse botanical arcade letterpress tidepool brutalist"
-THEME="${1:-}"
+THEME=""; ALLOW_JS="${OWT_ALLOW_JS:-}"
+for a in "$@"; do
+	case "$a" in
+		--js) ALLOW_JS=1 ;;
+		-*) echo "unknown option: $a"; exit 1 ;;
+		*) THEME="$a" ;;
+	esac
+done
 [ "$THEME" = "brutal" ] && THEME=neobrutalism  # old name
 REPO="vistrocity/openwrt-luci-themes"
 REF="${REF:-main}"
@@ -35,6 +42,21 @@ else
 fi
 
 tar -xzf repo.tgz
+# JavaScript tier of this theme (none / light / live), from tools/js-tiers.txt in the download
+TIERLINE="$(cat ./*/tools/js-tiers.txt 2>/dev/null | grep "^$THEME	" | head -n1)"
+TIER="$(echo "$TIERLINE" | cut -f2)"; NOTE="$(echo "$TIERLINE" | cut -f3)"
+case "$TIER" in
+	light) echo "Note: $THEME includes a small audited script. $NOTE" ;;
+	live)
+		if [ -z "$ALLOW_JS" ]; then
+			echo "$THEME is a JavaScript theme: it reads live router data through your logged-in LuCI session."
+			echo "$NOTE"
+			echo "Theme scripts run with your admin rights. Read them first (themes/luci-theme-$THEME/ in the repo)."
+			echo "To install anyway:  sh install.sh $THEME --js"
+			exit 1
+		fi
+		echo "Installing JavaScript theme $THEME (--js given). $NOTE" ;;
+esac
 SRC="$(ls -d */themes/luci-theme-$THEME */luci-theme-$THEME 2>/dev/null | head -n1)"
 [ -n "$SRC" ] || { echo "luci-theme-$THEME not found in download"; exit 1; }
 sh "$SRC/install.sh"
