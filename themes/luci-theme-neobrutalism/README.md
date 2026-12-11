@@ -1,8 +1,8 @@
-# luci-theme-brutal
+# luci-theme-neobrutalism
 
-![Brutal overview](../../docs/screenshots/brutal-overview.jpg)
+![Neobrutalism overview](../../docs/screenshots/neobrutalism-overview.jpg)
 
-![Brutal settings page](../../docs/screenshots/brutal-settings.jpg)
+![Neobrutalism settings page](../../docs/screenshots/neobrutalism-settings.jpg)
 
 Neobrutalism for LuCI, forked from luci-theme-bootstrap (Apache-2.0). Light theme.
 
@@ -14,11 +14,11 @@ Neobrutalism for LuCI, forked from luci-theme-bootstrap (Apache-2.0). Light them
 - Animations/tilt switch off under "reduce motion"
 
 ## Install on a router
-    wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s brutal
+    wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s neobrutalism
 
 Then hard-refresh the browser. Revert: System > System > Language and Style, or
 `uci set luci.main.mediaurlbase=/luci-static/bootstrap && uci commit luci`.
 
 ## Customise
-"Neobrutalism overrides" at the end of `htdocs/luci-static/brutal/cascade.css`: the `--nb-*` palette
+"Neobrutalism overrides" at the end of `htdocs/luci-static/neobrutalism/cascade.css`: the `--nb-*` palette
 variables at the top of that block (`--nb-yellow`, `--nb-pink`, `--nb-lime`, `--nb-blue`, `--nb-shadow`).
