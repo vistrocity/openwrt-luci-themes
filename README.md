@@ -25,7 +25,7 @@ On the router (SSH in as root):
 wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s aquarium
 ```
 
-Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
+Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`, `origami`, `woodshop`, `kiln`, `ferrous`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
 
 ## Latest drop
 
@@ -33,24 +33,24 @@ Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `te
 <table>
 <tr>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-arcade"><img src="docs/screenshots/arcade-overview.jpg" alt="Arcade theme" width="100%"></a><br>
-<b>Arcade</b><br><sub>Dark</sub><br><sub><code>sh -s arcade</code></sub>
+<a href="themes/luci-theme-origami"><img src="docs/screenshots/origami-overview.jpg" alt="Origami theme" width="100%"></a><br>
+<b>Origami</b><br><sub>Light</sub><br><sub><code>sh -s origami</code></sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-letterpress"><img src="docs/screenshots/letterpress-overview.jpg" alt="Letterpress theme" width="100%"></a><br>
-<b>Letterpress</b><br><sub>Light</sub><br><sub><code>sh -s letterpress</code></sub>
+<a href="themes/luci-theme-woodshop"><img src="docs/screenshots/woodshop-overview.jpg" alt="Woodshop theme" width="100%"></a><br>
+<b>Woodshop</b><br><sub>Light</sub><br><sub><code>sh -s woodshop</code></sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-tidepool"><img src="docs/screenshots/tidepool-overview.jpg" alt="Tidepool theme" width="100%"></a><br>
-<b>Tidepool</b><br><sub>Light</sub><br><sub><code>sh -s tidepool</code></sub>
+<a href="themes/luci-theme-kiln"><img src="docs/screenshots/kiln-overview.jpg" alt="Kiln theme" width="100%"></a><br>
+<b>Kiln</b><br><sub>Light</sub><br><sub><code>sh -s kiln</code></sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-brutalist"><img src="docs/screenshots/brutalist-overview.jpg" alt="Brutalist theme" width="100%"></a><br>
-<b>Brutalist</b><br><sub>Light</sub><br><sub><code>sh -s brutalist</code></sub>
+<a href="themes/luci-theme-ferrous"><img src="docs/screenshots/ferrous-overview.jpg" alt="Ferrous theme" width="100%"></a><br>
+<b>Ferrous</b><br><sub>Dark</sub><br><sub><code>sh -s ferrous</code></sub>
 </td>
 </tr>
 </table>
-<sub>Released 2026-12-11.</sub>
+<sub>Released 2026-12-18.</sub>
 <!-- GALLERY:END -->
 
 A new batch ships every Friday.
@@ -60,20 +60,24 @@ A new batch ships every Friday.
 <!-- LIST:START -->
 | Theme | Mode | Look | Install name | Preview |
 |---|---|---|---|---|
+| [Origami](themes/luci-theme-origami) | Light | Folded paper: creased facets, pastel washi tones, dog-eared cards | `origami` | [overview](docs/screenshots/origami-overview.jpg) &middot; [settings](docs/screenshots/origami-settings.jpg) |
+| [Woodshop](themes/luci-theme-woodshop) | Light | Workbench pegboard: pine grain, pencil-mark labels, tape-measure meters | `woodshop` | [overview](docs/screenshots/woodshop-overview.jpg) &middot; [settings](docs/screenshots/woodshop-settings.jpg) |
+| [Kiln](themes/luci-theme-kiln) | Light | Glazed ceramic tiles: speckled stoneware, cobalt drips, celadon, fired-clay footer | `kiln` | [overview](docs/screenshots/kiln-overview.jpg) &middot; [settings](docs/screenshots/kiln-settings.jpg) |
+| [Ferrous](themes/luci-theme-ferrous) | Dark | Foundry iron: dark cast plates, raised rivets, molten-orange lines, stencilled plate numbers | `ferrous` | [overview](docs/screenshots/ferrous-overview.jpg) &middot; [settings](docs/screenshots/ferrous-settings.jpg) |
 | [Arcade](themes/luci-theme-arcade) | Dark | Cabinet marquee: dark purple, neon tube outlines, a row of marquee bulbs and chunky pixel-style caps | `arcade` | [overview](docs/screenshots/arcade-overview.jpg) &middot; [settings](docs/screenshots/arcade-settings.jpg) |
 | [Letterpress](themes/luci-theme-letterpress) | Light | Deep-debossed ivory card stock: one colour of ink, ornamental double rules and wide-tracked capitals | `letterpress` | [overview](docs/screenshots/letterpress-overview.jpg) &middot; [settings](docs/screenshots/letterpress-settings.jpg) |
 | [Tidepool](themes/luci-theme-tidepool) | Light | Rock-pool calm: soft aqua gradients, pebble-shaped cards, wavy dividers and a wave-edge header | `tidepool` | [overview](docs/screenshots/tidepool-overview.jpg) &middot; [settings](docs/screenshots/tidepool-settings.jpg) |
 | [Brutalist](themes/luci-theme-brutalist) | Light | Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes | `brutalist` | [overview](docs/screenshots/brutalist-overview.jpg) &middot; [settings](docs/screenshots/brutalist-settings.jpg) |
-| [Greenhouse](themes/luci-theme-greenhouse) | Light | Victorian glasshouse: white iron mullions, condensation-green panes, terracotta pot accents and fern line art | `greenhouse` | [overview](docs/screenshots/greenhouse-overview.jpg) &middot; [settings](docs/screenshots/greenhouse-settings.jpg) |
-| [Terrazzo](themes/luci-theme-terrazzo) | Light | Speckled terrazzo floor: pastel marble chips, rounded poured slabs and chunky soft shadows | `terrazzo` | [overview](docs/screenshots/terrazzo-overview.jpg) &middot; [settings](docs/screenshots/terrazzo-settings.jpg) |
-| [Lighthouse](themes/luci-theme-lighthouse) | Dark | Night watch on the coast: navy and white stripes, rope borders, a brass lamp and lifebuoy badges | `lighthouse` | [overview](docs/screenshots/lighthouse-overview.jpg) &middot; [settings](docs/screenshots/lighthouse-settings.jpg) |
-| [Botanical](themes/luci-theme-botanical) | Light | Herbarium plates: pressed-leaf line art, sage on ivory, taped specimen sheets and italic Latin-style labels | `botanical` | [overview](docs/screenshots/botanical-overview.jpg) &middot; [settings](docs/screenshots/botanical-settings.jpg) |
 
 <details>
 <summary><b>Show older themes</b></summary>
 
 | Theme | Mode | Look | Install name | Preview |
 |---|---|---|---|---|
+| [Greenhouse](themes/luci-theme-greenhouse) | Light | Victorian glasshouse: white iron mullions, condensation-green panes, terracotta pot accents and fern line art | `greenhouse` | [overview](docs/screenshots/greenhouse-overview.jpg) &middot; [settings](docs/screenshots/greenhouse-settings.jpg) |
+| [Terrazzo](themes/luci-theme-terrazzo) | Light | Speckled terrazzo floor: pastel marble chips, rounded poured slabs and chunky soft shadows | `terrazzo` | [overview](docs/screenshots/terrazzo-overview.jpg) &middot; [settings](docs/screenshots/terrazzo-settings.jpg) |
+| [Lighthouse](themes/luci-theme-lighthouse) | Dark | Night watch on the coast: navy and white stripes, rope borders, a brass lamp and lifebuoy badges | `lighthouse` | [overview](docs/screenshots/lighthouse-overview.jpg) &middot; [settings](docs/screenshots/lighthouse-settings.jpg) |
+| [Botanical](themes/luci-theme-botanical) | Light | Herbarium plates: pressed-leaf line art, sage on ivory, taped specimen sheets and italic Latin-style labels | `botanical` | [overview](docs/screenshots/botanical-overview.jpg) &middot; [settings](docs/screenshots/botanical-settings.jpg) |
 | [Seismograph](themes/luci-theme-seismograph) | Light | Paper chart recorder: ruled chart paper, a time scale down the edge, pen-arm headings and ink-trace meters | `seismograph` | [overview](docs/screenshots/seismograph-overview.jpg) &middot; [settings](docs/screenshots/seismograph-settings.jpg) |
 | [Apothecary](themes/luci-theme-apothecary) | Light | Pharmacy drawer labels: cream cartridge labels with double rules, small caps, amber glass vial meters on cork | `apothecary` | [overview](docs/screenshots/apothecary-overview.jpg) &middot; [settings](docs/screenshots/apothecary-settings.jpg) |
 | [Atomic](themes/luci-theme-atomic) | Light | Mid-century modern: boomerang-cut cards, starburst bullets, teal, mustard and walnut on warm cream | `atomic` | [overview](docs/screenshots/atomic-overview.jpg) &middot; [settings](docs/screenshots/atomic-settings.jpg) |
