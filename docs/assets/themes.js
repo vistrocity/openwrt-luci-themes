@@ -399,6 +399,46 @@ window.THEMES = [
   "date": "2026-12-11",
   "sidebar": false,
   "clock": true
+ },
+ {
+  "slug": "origami",
+  "name": "Origami",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Folded paper: creased facets, pastel washi tones, dog-eared cards",
+  "date": "2026-12-18",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "woodshop",
+  "name": "Woodshop",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Workbench pegboard: pine grain, pencil-mark labels, tape-measure meters",
+  "date": "2026-12-18",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "kiln",
+  "name": "Kiln",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Glazed ceramic tiles: speckled stoneware, cobalt drips, celadon, fired-clay footer",
+  "date": "2026-12-18",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "ferrous",
+  "name": "Ferrous",
+  "mode": "Dark",
+  "vibe": "Modern & playful",
+  "blurb": "Foundry iron: dark cast plates, raised rivets, molten-orange lines, stencilled plate numbers",
+  "date": "2026-12-18",
+  "sidebar": false,
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];

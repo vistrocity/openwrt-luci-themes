@@ -17,14 +17,18 @@ Empty. The next batch comes from the Proposed ideas below once approved.
 
 | # | Slug | Idea |
 |---|------|------|
-| 21 | origami | Folded paper: creased facets, pastel washi tones, diagonal fold shadows, crisp paper-edge cards |
-| 22 | woodshop | Workbench pegboard: pine grain, tool-outline hooks, pencil-mark labels, tape-measure meters |
-| 23 | kiln | Glazed ceramic tiles: speckled stoneware, drip-glaze edges, cobalt and celadon, fired-clay footers |
-| 24 | ferrous | Foundry iron: dark cast plates, raised rivets, molten-orange status lines, stencilled numerals |
 | 25 | postal | Airmail parcels: kraft paper, twine, perforated stamp edges, red-and-blue chevron borders (original marks only) |
 | 26 | moss | Forest floor: deep mossy greens, bark-brown rails, soft lichen texture, rounded stone cards |
 | 27 | sundial | Sun-bleached stone: pale limestone, gnomon-line dividers, etched Roman-style numerals, warm shadows |
 | 28 | lantern | Paper lantern night market: ink-black sky, glowing rice-paper panels, bamboo-frame borders, warm amber glow |
+| 29 | aqueduct | Roman waterworks: travertine arches, channel-line dividers, flowing-water meters, weathered-stone cards |
+| 30 | vellum | Illuminated manuscript: parchment, ruled margins, red-ink initials, gilded rules and ribbon bookmarks |
+| 31 | sodium | Sodium street-lamp night: amber-on-black, lamp-glow halos, wet-asphalt cards, road-marking dividers |
+| 32 | quilt | Patchwork quilt: stitched seams, fabric-print panels, running-stitch borders, button-style toggles |
+| 33 | saltflat | Salt-flat horizon: cracked hexagon crust, pale sky gradients, mirror-flat cards, low-sun long shadows |
+| 34 | tarot | Hand-printed card deck: ornate frames, flat jewel tones, numbered arcana headers, star-field backs |
+| 35 | skiff | Wooden boat: lapstrake planks, rope trim, brass fittings, navy canvas and rope-coil meters |
+| 36 | mosaic | Roman tile mosaic: tessera grid, terracotta and teal stones, border meanders, grouted cards |
 
 ## Parked (revisit around end of Nov 2026, after a month of traffic)
 
@@ -41,4 +45,5 @@ Batch 3 (Fri 20 Nov 2026, tag `v2026.11.20`): radar (first sidebar layout), news
 Batch 4 (Fri 27 Nov 2026): seismograph, apothecary, atomic, observatory.
 Batch 5 (Fri 4 Dec 2026): greenhouse, terrazzo, lighthouse, botanical.
 Batch 6 (Fri 11 Dec 2026): arcade, letterpress, tidepool, brutalist.
+Batch 7 (Fri 18 Dec 2026): origami, woodshop, kiln, ferrous.
 Launch (Tue 27 Oct): the original 16.
