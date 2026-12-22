@@ -155,3 +155,18 @@ dialog::backdrop{background:rgba(4,6,10,.72);backdrop-filter:blur(3px)}
 
 .badge.js{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
 .v-js{margin:0;font-size:14px;color:var(--dim)}.v-js code{background:var(--bg);padding:1px 6px;border-radius:5px}
+
+/* per-theme pages */
+.card .more{display:block;padding:0 14px 12px;font-size:14px}
+.theme{max-width:1000px;margin:0 auto;padding:32px max(20px,4vw)}
+.theme h1{margin:8px 0;font-size:clamp(30px,5vw,46px);line-height:1.1}
+.theme h2{margin:36px 0 8px}
+.theme .theme-logo{display:block}
+.theme .tags{display:flex;flex-wrap:wrap;gap:6px}
+.theme .btn{margin:0 6px 6px 0}
+.theme .shots{display:grid;gap:18px;margin-top:20px}
+.theme figure{margin:0}
+.theme figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.theme figcaption,.theme .cmd-label{color:var(--dim);font-size:14px;margin:6px 0 4px}
+.theme .cmd code{white-space:pre-wrap;word-break:break-all}
+.theme .pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}

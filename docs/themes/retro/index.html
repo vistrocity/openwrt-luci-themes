@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro · LuCI theme for OpenWrt</title>
+<meta name="description" content="90s desktop: bevelled windows, navy title bars, blue-block meters.">
+<meta property="og:title" content="Retro · LuCI theme for OpenWrt">
+<meta property="og:description" content="90s desktop: bevelled windows, navy title bars, blue-block meters.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/retro-overview.jpg">
+<link rel="icon" href="../../preview/retro/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/retro/logo.svg" alt="" width="56" height="56">
+  <h1>Retro</h1>
+  <p class="lede">90s desktop: bevelled windows, navy title bars, blue-block meters.</p>
+  <p class="tags"><span class="badge">Light</span><span class="badge alt">Retro tech</span></p>
+  <p><a class="btn primary" href="../../index.html#retro">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-retro" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/retro-overview.jpg"><img src="../../screenshots/retro-overview.jpg" alt="Retro theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/retro-settings.jpg"><img src="../../screenshots/retro-settings.jpg" alt="Retro theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <ul class="notes"><li>Teal desktop, grey bevelled &quot;windows&quot;, navy gradient title bars for each section</li><li>Taskbar header with a raised brand button, raised/sunken navigation and a clock in the &quot;tray&quot;</li><li>Raised buttons that press in, sunken text fields, list-view tables with a navy selection highlight</li><li>Blue-block progress bars, tooltip-yellow alerts, classic raised tabs, status-bar footer</li><li>Save &amp; Apply is the bold default button (extra black outline)</li></ul>
+  <h2>Scripts</h2>
+  <p>No theme script of its own: CSS and templates, plus the standard LuCI menu and login scripts every theme carries.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 86 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s retro</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s retro --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s retro --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../paper/index.html">‹ Paper</a><a href="../../index.html#themes">All themes</a><a href="../sumie/index.html">Sumi-e ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>

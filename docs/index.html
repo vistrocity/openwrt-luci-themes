@@ -90,7 +90,7 @@
   <div class="sec-head"><h2 id="f-h">Questions</h2></div>
   <details><summary>Which OpenWrt versions work?</summary><p>The themes target the ucode-based LuCI of current OpenWrt (25.12). For routers still on LuCI 21.02, a separate port of the 16 launch themes exists: see <a href="https://drordvash.github.io/openwrt-21.02-themes/" rel="noopener">DrorDvash's 21.02 playground</a>.</p></details>
   <details><summary>Is it safe? What does the installer do?</summary><p>It copies the theme's CSS and templates onto the router and sets one LuCI option (<code>luci.main.mediaurlbase</code>). Every theme is checked by an audit script: no network calls, no storage, no <code>eval</code>, no external URLs in theme scripts. The installer is a short shell script you can read in the repo before running it.</p></details>
-  <details><summary>How do I go back to the default?</summary><p>Open <b>System → System → Language and Style</b> and pick the stock theme. Nothing else is changed.</p></details>
+  <details><summary>How do I go back to the default?</summary><p>Open <b>System → System → Language and Style</b> and pick the stock theme. Nothing else is changed. To remove a theme's files too, run the installer with <code>--uninstall</code>.</p></details>
   <details><summary>What does the JS badge mean?</summary><p>Most themes are pure CSS. A theme with the <b>JS</b> badge also ships a small script (for example dial gauges or a time-of-day palette). Scripts run in your logged-in admin session, so every one is checked by an audit script: no network calls, no storage, no <code>eval</code>, no external URLs. Themes tagged <b>JS · live</b> additionally read live router data (read-only, through LuCI's own session) and need an explicit <code>--js</code> flag to install. If you'd rather keep it CSS-only, use the "No JS" filter.</p></details>
   <details><summary>Are the previews real?</summary><p>They are live pages using each theme's actual stylesheet, filled with made-up data. Nothing is read from a router.</p></details>
   <details><summary>Can I request or contribute a theme?</summary><p>Yes: open an issue or a pull request on <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a>. The rule for every theme is a real redesign (not a recolour), its own logo, no third-party brands or characters, and it has to stay usable on a phone.</p></details>
@@ -129,6 +129,7 @@
   <div class="v-stage" id="v-stage"><iframe id="v-frame" title="Live theme preview" sandbox="allow-scripts"></iframe></div>
   <div class="v-foot">
     <div class="cmd"><code id="v-cmd"></code><button class="btn small" id="v-copy" type="button">Copy</button></div>
+    <a class="btn small ghost" id="v-more" href="#">Theme page</a>
     <a class="btn small ghost" id="v-src" href="#" rel="noopener">Source</a>
   </div>
 </dialog>

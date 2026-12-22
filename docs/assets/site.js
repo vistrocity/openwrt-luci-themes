@@ -92,7 +92,8 @@
     open.addEventListener('click', function () { openViewer(t.slug); });
     var st = el('button', 'star', '☆'); st.type = 'button'; st.dataset.s = t.slug;
     st.addEventListener('click', function (e) { e.stopPropagation(); toggle(t.slug); });
-    li.appendChild(open); li.appendChild(st); return li;
+    var more = el('a', 'more', 'Details'); more.href = 'themes/' + t.slug + '/index.html'; more.setAttribute('aria-label', t.name + ' theme page');
+    li.appendChild(open); li.appendChild(st); li.appendChild(more); return li;
   }
   function render() {
     shown = visible(); var g = $('grid'); g.innerHTML = '';
@@ -117,7 +118,7 @@
     $('v-title').textContent = t.name; $('v-mode').textContent = t.mode; $('v-vibe').textContent = t.vibe; $('v-blurb').textContent = t.blurb;
     $('v-cmd').textContent = one(t.slug);
     var vj = $('v-js'); vj.hidden = t.js === 'none';
-    if (t.js !== 'none') vj.innerHTML = '<span class="badge js">' + (t.js === 'live' ? 'JS · live' : 'JS') + '</span> ' + esc(t.jsNote) + (t.js === 'live' ? ' Reads live router data (read-only) and needs <code>--js</code> to install.' : ' Audited: no network, storage or eval.'); $('v-src').href = REPO + '/tree/main/themes/luci-theme-' + t.slug; $('v-src').textContent = 'View source';
+    if (t.js !== 'none') vj.innerHTML = '<span class="badge js">' + (t.js === 'live' ? 'JS · live' : 'JS') + '</span> ' + esc(t.jsNote) + (t.js === 'live' ? ' Reads live router data (read-only) and needs <code>--js</code> to install.' : ' Audited: no network, storage or eval.'); $('v-more').href = 'themes/' + t.slug + '/index.html'; $('v-src').href = REPO + '/tree/main/themes/luci-theme-' + t.slug; $('v-src').textContent = 'View source';
     vf.src = 'preview/' + t.slug + '/' + vPage + '.html'; fitViewer(); syncList();
   }
   function fitViewer() { fitFrame(vf, stage, vW); }

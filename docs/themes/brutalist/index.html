@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brutalist · LuCI theme for OpenWrt</title>
+<meta name="description" content="Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes">
+<meta property="og:title" content="Brutalist · LuCI theme for OpenWrt">
+<meta property="og:description" content="Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/brutalist-overview.jpg">
+<link rel="icon" href="../../preview/brutalist/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/brutalist/logo.svg" alt="" width="56" height="56">
+  <h1>Brutalist</h1>
+  <p class="lede">Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes</p>
+  <p class="tags"><span class="badge">Light</span><span class="badge alt">Modern &amp; playful</span></p>
+  <p><a class="btn primary" href="../../index.html#brutalist">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-brutalist" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/brutalist-overview.jpg"><img src="../../screenshots/brutalist-overview.jpg" alt="Brutalist theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/brutalist-settings.jpg"><img src="../../screenshots/brutalist-settings.jpg" alt="Brutalist theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <p>Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes</p>
+  <h2>Scripts</h2>
+  <p>No theme script of its own: CSS and templates, plus the standard LuCI menu and login scripts every theme carries.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 93 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s brutalist</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s brutalist --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s brutalist --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../tidepool/index.html">‹ Tidepool</a><a href="../../index.html#themes">All themes</a><a href="../origami/index.html">Origami ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>

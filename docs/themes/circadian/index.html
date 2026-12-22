@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circadian · LuCI theme for OpenWrt</title>
+<meta name="description" content="Changes palette with the local time: dawn, day, dusk, night.">
+<meta property="og:title" content="Circadian · LuCI theme for OpenWrt">
+<meta property="og:description" content="Changes palette with the local time: dawn, day, dusk, night.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/circadian-overview.jpg">
+<link rel="icon" href="../../preview/circadian/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/circadian/logo.svg" alt="" width="56" height="56">
+  <h1>Circadian</h1>
+  <p class="lede">Changes palette with the local time: dawn, day, dusk, night.</p>
+  <p class="tags"><span class="badge">Auto</span><span class="badge alt">Modern &amp; playful</span><span class="badge js">JS</span></p>
+  <p><a class="btn primary" href="../../index.html#circadian">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-circadian" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/circadian-overview.jpg"><img src="../../screenshots/circadian-overview.jpg" alt="Circadian theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/circadian-settings.jpg"><img src="../../screenshots/circadian-settings.jpg" alt="Circadian theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <ul class="notes"><li>Palette changes with the local time: dawn (5-9), day (9-17), dusk (17-20), night (20-5)</li><li>Light peach at dawn, blue-white by day, violet-orange at dusk, deep navy with stars at night</li><li>A tiny inline script sets <code>data-tod</code> on the page; without JavaScript it stays on the night palette</li></ul>
+  <h2>Scripts</h2>
+  <p><span class="badge js">JS</span> Picks its palette from the time of day. Audited: no network calls, storage or <code>eval</code>.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 88 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s circadian</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s circadian --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s circadian --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../pixel/index.html">‹ 8-bit</a><a href="../../index.html#themes">All themes</a><a href="../neobrutalism/index.html">Neobrutalism ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>

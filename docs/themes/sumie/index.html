@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumi-e · LuCI theme for OpenWrt</title>
+<meta name="description" content="Washi paper, brush-stroke rules, a red seal, lots of whitespace.">
+<meta property="og:title" content="Sumi-e · LuCI theme for OpenWrt">
+<meta property="og:description" content="Washi paper, brush-stroke rules, a red seal, lots of whitespace.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/sumie-overview.jpg">
+<link rel="icon" href="../../preview/sumie/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/sumie/logo.svg" alt="" width="56" height="56">
+  <h1>Sumi-e</h1>
+  <p class="lede">Washi paper, brush-stroke rules, a red seal, lots of whitespace.</p>
+  <p class="tags"><span class="badge">Light</span><span class="badge alt">Paper &amp; print</span></p>
+  <p><a class="btn primary" href="../../index.html#sumie">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-sumie" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/sumie-overview.jpg"><img src="../../screenshots/sumie-overview.jpg" alt="Sumi-e theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/sumie-settings.jpg"><img src="../../screenshots/sumie-settings.jpg" alt="Sumi-e theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <ul class="notes"><li>Washi-paper background, ink-black serif type, tapering brush-stroke rules under headings</li><li>Red hanko seal next to the hostname, faint enso ring in the corner, no boxes or shadows</li><li>Outline buttons; Save &amp; Apply is the red seal</li></ul>
+  <h2>Scripts</h2>
+  <p>No theme script of its own: CSS and templates, plus the standard LuCI menu and login scripts every theme carries.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 87 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s sumie</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s sumie --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s sumie --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../retro/index.html">‹ Retro</a><a href="../../index.html#themes">All themes</a><a href="../topo/index.html">Topo ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>

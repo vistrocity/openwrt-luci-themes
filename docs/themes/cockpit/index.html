@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit · LuCI theme for OpenWrt</title>
+<meta name="description" content="Night-flight instrument panel: black glass, amber and green glow, bezel frames with screws, annunciator labels and round dial meters.">
+<meta property="og:title" content="Cockpit · LuCI theme for OpenWrt">
+<meta property="og:description" content="Night-flight instrument panel: black glass, amber and green glow, bezel frames with screws, annunciator labels and round dial meters.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/cockpit-overview.jpg">
+<link rel="icon" href="../../preview/cockpit/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/cockpit/logo.svg" alt="" width="56" height="56">
+  <h1>Cockpit</h1>
+  <p class="lede">Night-flight instrument panel: black glass, amber and green glow, bezel frames with screws, annunciator labels and round dial meters.</p>
+  <p class="tags"><span class="badge">Dark</span><span class="badge alt">Instruments</span><span class="badge js">JS</span></p>
+  <p><a class="btn primary" href="../../index.html#cockpit">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-cockpit" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/cockpit-overview.jpg"><img src="../../screenshots/cockpit-overview.jpg" alt="Cockpit theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/cockpit-settings.jpg"><img src="../../screenshots/cockpit-settings.jpg" alt="Cockpit theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <p>Night-flight instrument panel: black glass, amber and green glow, bezel frames with screws, annunciator labels and tape gauges.</p>
+  <h2>Scripts</h2>
+  <p><span class="badge js">JS</span> Reads the progress bars and turns them into dial gauges. Audited: no network calls, storage or <code>eval</code>.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 98 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s cockpit</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s cockpit --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s cockpit --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../bauhaus/index.html">‹ Bauhaus</a><a href="../../index.html#themes">All themes</a><a href="../cassette/index.html">Cassette ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>

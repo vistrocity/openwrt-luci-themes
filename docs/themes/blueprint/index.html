@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint · LuCI theme for OpenWrt</title>
+<meta name="description" content="White linework on blueprint blue: drafting grid, hatched meters, FIG. numbering.">
+<meta property="og:title" content="Blueprint · LuCI theme for OpenWrt">
+<meta property="og:description" content="White linework on blueprint blue: drafting grid, hatched meters, FIG. numbering.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/blueprint-overview.jpg">
+<link rel="icon" href="../../preview/blueprint/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/blueprint/logo.svg" alt="" width="56" height="56">
+  <h1>Blueprint</h1>
+  <p class="lede">White linework on blueprint blue: drafting grid, hatched meters, FIG. numbering.</p>
+  <p class="tags"><span class="badge">Dark</span><span class="badge alt">Instruments</span></p>
+  <p><a class="btn primary" href="../../index.html#blueprint">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-blueprint" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/blueprint-overview.jpg"><img src="../../screenshots/blueprint-overview.jpg" alt="Blueprint theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/blueprint-settings.jpg"><img src="../../screenshots/blueprint-settings.jpg" alt="Blueprint theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <ul class="notes"><li>White linework on blueprint blue, with a 20px / 100px drafting grid behind everything</li><li>Panels have a solid outline, a dashed inner frame and corner registration crosshairs</li><li>Section titles are numbered like figures (<code>FIG.01</code>, <code>FIG.02</code>, ...) with a dashed dimension line</li><li>Progress bars are dimension-style: tick marks on the track, hatched (45-degree) fill</li><li>Header strip with a compass datum mark and a &quot;DRAWN yyyy-mm-dd hh:mm&quot; stamp</li><li>Footer is styled as a drawing title block</li><li>Save &amp; Apply is the white &quot;stamped&quot; button (yellow on hover); Save/Add are white outlines, action/edit are cyan, Delete/Reset are red-pencil outlines</li><li>Dark-only</li></ul>
+  <h2>Scripts</h2>
+  <p>No theme script of its own: CSS and templates, plus the standard LuCI menu and login scripts every theme carries.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 89 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s blueprint</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s blueprint --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s blueprint --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../rack/index.html">‹ Rack</a><a href="../../index.html#themes">All themes</a><a href="../teletext/index.html">Teletext ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>

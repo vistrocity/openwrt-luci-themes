@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadarLive · LuCI theme for OpenWrt</title>
+<meta name="description" content="Radar with a live Wi-Fi scope on the overview: devices placed by signal, grouped by band. Reads router data, read-only.">
+<meta property="og:title" content="RadarLive · LuCI theme for OpenWrt">
+<meta property="og:description" content="Radar with a live Wi-Fi scope on the overview: devices placed by signal, grouped by band. Reads router data, read-only.">
+<meta property="og:image" content="https://vistrocity.github.io/openwrt-luci-themes/screenshots/radarlive-overview.jpg">
+<link rel="icon" href="../../preview/radarlive/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../../index.html"><span class="dot"></span>luci-themes</a>
+  <nav aria-label="Main"><a href="../../index.html#themes">All themes</a><a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a></nav>
+</header>
+<main class="theme">
+  <img class="theme-logo" src="../../preview/radarlive/logo.svg" alt="" width="56" height="56">
+  <h1>RadarLive</h1>
+  <p class="lede">Radar with a live Wi-Fi scope on the overview: devices placed by signal, grouped by band. Reads router data, read-only.</p>
+  <p class="tags"><span class="badge">Dark</span><span class="badge alt">Instruments</span><span class="badge alt">Sidebar</span><span class="badge js">JS · live</span></p>
+  <p><a class="btn primary" href="../../index.html#radarlive">Try the live preview</a> <a class="btn" href="https://github.com/vistrocity/openwrt-luci-themes/tree/main/themes/luci-theme-radarlive" rel="noopener">View source</a></p>
+  <div class="shots"><figure><a href="../../screenshots/radarlive-overview.jpg"><img src="../../screenshots/radarlive-overview.jpg" alt="RadarLive theme, Status overview" width="1280" height="760"></a><figcaption>Status overview (made-up data)</figcaption></figure><figure><a href="../../screenshots/radarlive-settings.jpg"><img src="../../screenshots/radarlive-settings.jpg" alt="RadarLive theme, Settings page" width="1280" height="760"></a><figcaption>Settings page (made-up data)</figcaption></figure></div>
+  <h2>Design</h2>
+  <p>The Radar theme with a live Wi-Fi radar on the Status overview.</p>
+  <h2>Scripts</h2>
+  <p><span class="badge js">JS · live</span> Draws connected Wi-Fi devices on a live radar (read-only). It reads live router data through your logged-in LuCI session and cannot change settings. It needs <code>--js</code> to install.</p><p>The only calls live themes may make: <code>system info</code>, <code>network.device status</code>, <code>luci-rpc getDHCPLeases</code>, <code>iwinfo assoclist</code>, <code>iwinfo info</code>.</p>
+  <h2>Install</h2>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 116 KB of files.</p>
+  <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s radarlive --js</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s radarlive --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s radarlive --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>
+  <nav class="pager" aria-label="Other themes"><a href="../ferrous/index.html">‹ Ferrous</a><a href="../../index.html#themes">All themes</a><a href="../seismographlive/index.html">SeismographLive ›</a></nav>
+</main>
+<footer class="foot"><p>Apache-2.0 · themes are forks of luci-theme-bootstrap · <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">Source on GitHub</a></p></footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var code = b.previousElementSibling;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  function select() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, select); else select();
+});
+</script>
+</body>
+</html>
