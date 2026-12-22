@@ -3092,6 +3092,9 @@ header .nav .active > a { background: #f2eedf; color: var(--sk); box-shadow: non
 .nav .dropdown-menu li a:hover { background: var(--sk); color: #f2eedf; }
 header .hdr-clock { color: #cfc9b3; }
 header #indicators { display: none !important; }
+/* wide screens: the menu starts where the chart panel does (1040px, centred) */
+header { padding-left: max(18px, calc(50% - 520px)); padding-right: max(18px, calc(50% - 520px)); }
+header a.brand { margin-left: 0; }
 
 /* the chart strip: time scale ruler on the left edge */
 #maincontent { position: relative; max-width: 1040px; margin: 22px auto 12px; padding: 20px 28px 12px 64px; background: rgba(250, 247, 236, .94); border: 2px solid var(--sk); border-top-width: 6px; box-shadow: 6px 6px 0 rgba(27, 42, 74, .22); background-color: #faf7ec; }
