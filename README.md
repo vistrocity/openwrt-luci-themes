@@ -47,6 +47,10 @@ Before installing, the script compares the theme's files with `tools/checksums.s
 
 [COMPATIBILITY.md](COMPATIBILITY.md) lists the routers these themes have been tried on. Yours not there, or something broken? [Send a router report](https://github.com/vistrocity/openwrt-luci-themes/issues/new?template=router-report.yml).
 
+## Redacted screenshots
+
+Sharing a picture of your router's page? The [redact bookmark](https://vistrocity.github.io/openwrt-luci-themes/redact/) hides addresses, names and Wi-Fi names in your browser first.
+
 ## Latest drop
 
 <!-- GALLERY:START -->
@@ -187,7 +191,7 @@ node tools/previews/make-previews.js rack topo  # just these
 
 ## How they're made
 
-The themes are forks of [`luci-theme-bootstrap`](https://github.com/openwrt/luci/tree/master/themes/luci-theme-bootstrap), with the stock rules kept intact and a theme-specific layer added on top. They were developed against OpenWrt 25.12 on a MediaTek Filogic router (ucode templates). Older LuCI releases that still use Lua templates are not supported.
+The themes are forks of [`luci-theme-bootstrap`](https://github.com/openwrt/luci/tree/master/themes/luci-theme-bootstrap), with the stock rules kept intact and a theme-specific layer added on top. They were developed against OpenWrt 25.12 with ucode templates. Older LuCI releases that still use Lua templates are not supported.
 
 ## What the code does
 

@@ -10,7 +10,9 @@ body:
 
         `wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s -- --check`
 
-        Please do not include IP addresses, MAC addresses, Wi-Fi names, host names or passwords, in text or in screenshots.
+        The check prints your router model. Keep that line if you are happy to name it, or delete it.
+
+        Please do not include IP addresses, MAC addresses, Wi-Fi names, host names or passwords, in text or in screenshots. For screenshots, the [redact bookmark](https://vistrocity.github.io/openwrt-luci-themes/redact/) helps.
   - type: textarea
     id: check
     attributes:

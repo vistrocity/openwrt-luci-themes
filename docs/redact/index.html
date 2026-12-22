@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redacted screenshots · LuCI themes</title>
+<meta name="description" content="Hide IP addresses, MAC addresses, names and Wi-Fi names on a LuCI page before you share a screenshot.">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var m=localStorage.getItem('owt-mode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../index.html"><span class="dot"></span>luci-themes</a><nav aria-label="Main"><a href="../index.html#themes">All themes</a></nav></header>
+<main class="theme">
+  <h1>Redacted screenshots</h1>
+  <p class="lede">Hide private details on a LuCI page before you share a picture of it.</p>
+  <p>Drag this button to your bookmarks bar: <a class="btn primary" id="bm" href="javascript:(function%20()%20%7B%0A'use%20strict'%3B%0Aif%20(window.__owtRedact)%20%7B%20window.__owtRedact()%3B%20return%3B%20%7D%0Avar%20MASK%20%3D%20'%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2'%3B%0Avar%20LABEL%20%3D%20%2F%5E%5Cs*(host%20%3Fname%7Cmodel%7Carchitecture%7Ctarget%20platform%7Cssid%7Cbssid%7Cuser%20%3Fname%7Cdevice%20name)%5Cs*%3A%3F%5Cs*%24%2Fi%3B%0Avar%20COLUMN%20%3D%20%2F%5E%5Cs*(host%7Chost%20%3Fname%7Cclient%7Cssid%7Cnetwork%7Cduid%7Ciaid%7Cpublic%20key)%2Fi%3B%0Avar%20IPV4%20%3D%20%2F%5Cb(%3F%3A%5Cd%7B1%2C3%7D%5C.)%7B3%7D%5Cd%7B1%2C3%7D(%3F%3A%5C%2F%5Cd%7B1%2C2%7D)%3F%5Cb%2Fg%3B%0Avar%20MAC%20%3D%20%2F%5Cb%5B0-9a-f%5D%7B2%7D(%3F%3A%5B%3A-%5D%5B0-9a-f%5D%7B2%7D)%7B5%7D%5Cb%2Fgi%3B%0Avar%20IPV6%20%3D%20%2F%5B0-9a-f%5D%7B0%2C4%7D(%3F%3A%3A%5B0-9a-f%5D%7B0%2C4%7D)%7B2%2C7%7D(%3F%3A%5C%2F%5Cd%7B1%2C3%7D)%3F%2Fgi%3B%0Avar%20names%20%3D%20%5B%5D%3B%0Afunction%20learn(s)%20%7B%0As%20%3D%20(s%20%7C%7C%20'').trim()%3B%0Aif%20(s.length%20%3E%202%20%26%26%20s.length%20%3C%2064%20%26%26%20s.indexOf('%E2%80%A2')%20%3C%200%20%26%26%20!%2F%5E(unknown%7Cnone%7Cn%5C%2Fa%7C-%7C%5C%3F)%24%2Fi.test(s)%20%26%26%20names.indexOf(s)%20%3C%200)%20names.push(s)%3B%0A%7D%0Afunction%20scrub(s)%20%7B%0Avar%20out%20%3D%20s.replace(MAC%2C%20'%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2').replace(IPV4%2C%20'%E2%80%A2%E2%80%A2%E2%80%A2.%E2%80%A2%E2%80%A2%E2%80%A2.%E2%80%A2%E2%80%A2%E2%80%A2.%E2%80%A2%E2%80%A2%E2%80%A2')%0A.replace(IPV6%2C%20function%20(m)%20%7B%0Areturn%20(m.indexOf('%3A%3A')%20%3E%3D%200%20%26%26%20m.length%20%3E%203)%20%7C%7C%20m.split('%3A').length%20%3E%205%20%7C%7C%20(%2F%5Ba-f%5D%2Fi.test(m)%20%26%26%20m.split('%3A').length%20%3E%203)%20%3F%20'%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2'%20%3A%20m%3B%0A%7D)%0A.replace(%2F(private%20address%20)%5B0-9a-f%3A%5D%2B%2Fgi%2C%20'%241%E2%80%A2%E2%80%A2%3A%E2%80%A2%E2%80%A2')%0A.replace(%2F((%3F%3ASSID%7CBSSID)%3A%5Cs*)(%5B%5E%7C%5Cn%E2%80%A2%5D%2B)%2Fg%2C%20function%20(m%2C%20a%2C%20v)%20%7B%20learn(v)%3B%20return%20a%20%2B%20MASK%3B%20%7D)%0A.replace(%2F((%3F%3AMaster%7CClient%7CMesh%20Point%7CMesh)%5Cs%2B%5B%22%E2%80%9C%5D)(%5B%5E%22%E2%80%9D%E2%80%A2%5D%2B)(%5B%22%E2%80%9D%5D)%2Fg%2C%20function%20(m%2C%20a%2C%20v%2C%20z)%20%7B%20learn(v)%3B%20return%20a%20%2B%20MASK%20%2B%20z%3B%20%7D)%3B%0Anames.forEach(function%20(n)%20%7B%20out%20%3D%20out.split(n).join(MASK)%3B%20%7D)%3B%0Areturn%20out%3B%0A%7D%0Afunction%20setText(node%2C%20value)%20%7B%20if%20(node.nodeValue%20!%3D%3D%20value)%20node.nodeValue%20%3D%20value%3B%20%7D%0Afunction%20hide(el)%20%7B%0Aif%20(!el%20%7C%7C%20el.querySelector('input%2Cselect%2Ctextarea%2Cbutton'))%20return%3B%0Avar%20w%20%3D%20document.createTreeWalker(el%2C%20NodeFilter.SHOW_TEXT)%2C%20n%3B%0Awhile%20((n%20%3D%20w.nextNode()))%20if%20(n.nodeValue.trim()%20%26%26%20n.nodeValue.indexOf('%E2%80%A2')%20%3C%200)%20%7B%20learn(n.nodeValue)%3B%20setText(n%2C%20MASK)%3B%20%7D%0A%7D%0Afunction%20collect()%20%7B%0Adocument.querySelectorAll('tr%2C%20.tr').forEach(function%20(row)%20%7B%0Avar%20c%20%3D%20row.children%3B%0Aif%20(c.length%20%3D%3D%3D%202%20%26%26%20LABEL.test(c%5B0%5D.textContent))%20hide(c%5B1%5D)%3B%0A%7D)%3B%0Adocument.querySelectorAll('table%2C%20.table').forEach(function%20(table)%20%7B%0Avar%20head%20%3D%20table.querySelector('tr%2C%20.tr')%2C%20cols%20%3D%20%5B%5D%3B%0Aif%20(head)%20Array.prototype.forEach.call(head.children%2C%20function%20(th%2C%20i)%20%7B%20if%20(COLUMN.test(th.textContent))%20cols.push(i)%3B%20%7D)%3B%0AArray.prototype.forEach.call(table.querySelectorAll('tr%2C%20.tr')%2C%20function%20(row)%20%7B%0Aif%20(row%20%3D%3D%3D%20head)%20return%3B%0AArray.prototype.forEach.call(row.children%2C%20function%20(cell%2C%20i)%20%7B%0Aif%20(cols.indexOf(i)%20%3E%3D%200%20%7C%7C%20COLUMN.test(cell.getAttribute('data-title')%20%7C%7C%20''))%20hide(cell)%3B%0A%7D)%3B%0A%7D)%3B%0A%7D)%3B%0Adocument.querySelectorAll('strong%2C%20b%2C%20.cbi-value-title').forEach(function%20(label)%20%7B%0Avar%20v%20%3D%20label.nextSibling%3B%0Aif%20(!v%20%7C%7C%20!LABEL.test(label.textContent))%20return%3B%0Aif%20(v.nodeType%20%3D%3D%3D%201)%20hide(v)%3B%0Aelse%20if%20(v.nodeType%20%3D%3D%3D%203%20%26%26%20v.nodeValue.trim())%20%7B%20learn(v.nodeValue)%3B%20setText(v%2C%20'%20'%20%2B%20MASK)%3B%20%7D%0A%7D)%3B%0Adocument.querySelectorAll('header%20.brand%2C%20.rl-name%2C%20.cl-name%2C%20.nl-name').forEach(hide)%3B%0Adocument.querySelectorAll('input%5Btype%3Dtext%5D%2C%20input%3Anot(%5Btype%5D)').forEach(function%20(i)%20%7B%0Aif%20(%2Fhostname%7Cssid%7Cusername%2Fi.test((i.name%20%7C%7C%20'')%20%2B%20'%20'%20%2B%20(i.id%20%7C%7C%20'')))%20learn(i.value)%3B%0A%7D)%3B%0A%7D%0Afunction%20run()%20%7B%0Acollect()%3B%0Avar%20w%20%3D%20document.createTreeWalker(document.body%2C%20NodeFilter.SHOW_TEXT)%2C%20n%3B%0Awhile%20((n%20%3D%20w.nextNode()))%20%7B%0Avar%20p%20%3D%20n.parentNode.nodeName%3B%0Aif%20(p%20!%3D%3D%20'SCRIPT'%20%26%26%20p%20!%3D%3D%20'STYLE'%20%26%26%20p%20!%3D%3D%20'TEXTAREA')%20setText(n%2C%20scrub(n.nodeValue))%3B%0A%7D%0Adocument.querySelectorAll('%5Btitle%5D%2C%20%5Bdata-tooltip%5D%2C%20%5Bplaceholder%5D').forEach(function%20(el)%20%7B%0A%5B'title'%2C%20'data-tooltip'%2C%20'placeholder'%5D.forEach(function%20(a)%20%7B%0Avar%20v%20%3D%20el.getAttribute(a)%2C%20s%20%3D%20v%20%26%26%20scrub(v)%3B%0Aif%20(v%20%26%26%20s%20!%3D%3D%20v)%20el.setAttribute(a%2C%20s)%3B%0A%7D)%3B%0A%7D)%3B%0Avar%20t%20%3D%20scrub(document.title)%3B%20if%20(t%20!%3D%3D%20document.title)%20document.title%20%3D%20t%3B%0A%7D%0Avar%20css%20%3D%20document.createElement('style')%3B%0Acss.textContent%20%3D%20'input%3Anot(%5Btype%3Dcheckbox%5D)%3Anot(%5Btype%3Dradio%5D)%3Anot(%5Btype%3Dbutton%5D)%3Anot(%5Btype%3Dsubmit%5D)%3Anot(%5Btype%3Dreset%5D)%2Ctextarea%2Cselect%2C.cbi-dynlist%20.item%2C.cbi-dropdown%3Eul%3Eli%5Bdisplay%5D'%20%2B%0A'%7Bcolor%3Atransparent!important%3B-webkit-text-fill-color%3Atransparent!important%3Btext-shadow%3Anone!important%3Bcaret-color%3Atransparent!important%3B'%20%2B%0A'background-image%3Arepeating-linear-gradient(90deg%2Crgba(128%2C128%2C128%2C.55)%200%207px%2Ctransparent%207px%209px)!important%3Bbackground-size%3A70%25%2040%25!important%3Bbackground-position%3A8px%20center!important%3Bbackground-repeat%3Ano-repeat!important%7D'%3B%0Adocument.head.appendChild(css)%3B%0Avar%20queued%20%3D%20false%2C%20watch%20%3D%20new%20MutationObserver(function%20()%20%7B%0Aif%20(queued)%20return%3B%0Aqueued%20%3D%20true%3B%0APromise.resolve().then(function%20()%20%7B%20queued%20%3D%20false%3B%20run()%3B%20%7D)%3B%0A%7D)%3B%0Awindow.__owtRedact%20%3D%20run%3B%0Arun()%3B%0Awatch.observe(document.body%2C%20%7B%20childList%3A%20true%2C%20subtree%3A%20true%2C%20characterData%3A%20true%20%7D)%3B%0Avar%20note%20%3D%20document.createElement('div')%3B%0Anote.textContent%20%3D%20'Redacted.%20Check%20the%20picture%20before%20sharing.%20Reload%20to%20undo.'%3B%0Anote.style.cssText%20%3D%20'position%3Afixed%3Bleft%3A50%25%3Bbottom%3A16px%3Btransform%3AtranslateX(-50%25)%3Bz-index%3A99999%3Bbackground%3A%23111%3Bcolor%3A%23fff%3Bborder%3A1px%20solid%20%23888%3Bborder-radius%3A8px%3Bpadding%3A8px%2014px%3Bfont%3A14px%20system-ui%2Csans-serif'%3B%0Adocument.body.appendChild(note)%3B%0AsetTimeout(function%20()%20%7B%20note.remove()%3B%20%7D%2C%203500)%3B%0A%7D)()%3B">Redact LuCI page</a></p>
+  <p>Or copy it and paste it as the address of a new bookmark: <button class="btn small" type="button" id="copy">Copy bookmark</button></p>
+  <h2>Use</h2>
+  <ol><li>Open the LuCI page you want to show.</li><li>Click the bookmark.</li><li>Take the screenshot.</li><li>Reload the page. Do this before changing any setting.</li></ol>
+  <h2>What it hides</h2>
+  <p>IP and MAC addresses, host names, the router's name, model and processor, Wi-Fi network names, user names, and the contents of text fields.</p>
+  <p><b>Check every picture before you share it.</b> Names typed in unusual places, such as log lines, diagnostics output or third-party app pages, can be missed. Text drawn inside graphs is not covered.</p>
+  <h2>What it does to your router</h2>
+  <p>Nothing. It runs in your browser tab, sends nothing, stores nothing and leaves form values as they were. A bookmark like this runs with your admin session, so read it first:</p>
+  <details><summary>The code</summary><pre style="overflow:auto">/* Redact a LuCI page before taking a screenshot. Run from a bookmark (see docs/redact/).
+ * It only changes what this browser tab shows: no network calls, nothing stored, nothing sent to
+ * the router, form values untouched. Reload the page to undo. */
+(function () {
+	'use strict';
+	if (window.__owtRedact) { window.__owtRedact(); return; }
+	var MASK = '•••••';
+	var LABEL = /^\s*(host ?name|model|architecture|target platform|ssid|bssid|user ?name|device name)\s*:?\s*$/i;
+	var COLUMN = /^\s*(host|host ?name|client|ssid|network|duid|iaid|public key)/i;
+	var IPV4 = /\b(?:\d{1,3}\.){3}\d{1,3}(?:\/\d{1,2})?\b/g;
+	var MAC = /\b[0-9a-f]{2}(?:[:-][0-9a-f]{2}){5}\b/gi;
+	var IPV6 = /[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}(?:\/\d{1,3})?/gi;
+	var names = [];
+
+	function learn(s) {
+		s = (s || '').trim();
+		if (s.length &gt; 2 &amp;&amp; s.length &lt; 64 &amp;&amp; s.indexOf('•') &lt; 0 &amp;&amp; !/^(unknown|none|n\/a|-|\?)$/i.test(s) &amp;&amp; names.indexOf(s) &lt; 0) names.push(s);
+	}
+	function scrub(s) {
+		var out = s.replace(MAC, '••:••:••:••:••:••').replace(IPV4, '•••.•••.•••.•••')
+			.replace(IPV6, function (m) {
+				/* leave clock times such as 12:34:56 alone */
+				return (m.indexOf('::') &gt;= 0 &amp;&amp; m.length &gt; 3) || m.split(':').length &gt; 5 || (/[a-f]/i.test(m) &amp;&amp; m.split(':').length &gt; 3) ? '••••:••••' : m;
+			})
+			.replace(/(private address )[0-9a-f:]+/gi, '$1••:••')
+			.replace(/((?:SSID|BSSID):\s*)([^|\n•]+)/g, function (m, a, v) { learn(v); return a + MASK; })
+			.replace(/((?:Master|Client|Mesh Point|Mesh)\s+["“])([^"”•]+)(["”])/g, function (m, a, v, z) { learn(v); return a + MASK + z; });
+		names.forEach(function (n) { out = out.split(n).join(MASK); });
+		return out;
+	}
+	function setText(node, value) { if (node.nodeValue !== value) node.nodeValue = value; }
+	function hide(el) {
+		if (!el || el.querySelector('input,select,textarea,button')) return;  /* fields are covered by CSS */
+		var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+		while ((n = w.nextNode())) if (n.nodeValue.trim() &amp;&amp; n.nodeValue.indexOf('•') &lt; 0) { learn(n.nodeValue); setText(n, MASK); }
+	}
+	/* first find the names, by where LuCI puts them */
+	function collect() {
+		document.querySelectorAll('tr, .tr').forEach(function (row) {
+			var c = row.children;
+			if (c.length === 2 &amp;&amp; LABEL.test(c[0].textContent)) hide(c[1]);
+		});
+		document.querySelectorAll('table, .table').forEach(function (table) {
+			var head = table.querySelector('tr, .tr'), cols = [];
+			if (head) Array.prototype.forEach.call(head.children, function (th, i) { if (COLUMN.test(th.textContent)) cols.push(i); });
+			Array.prototype.forEach.call(table.querySelectorAll('tr, .tr'), function (row) {
+				if (row === head) return;
+				Array.prototype.forEach.call(row.children, function (cell, i) {
+					if (cols.indexOf(i) &gt;= 0 || COLUMN.test(cell.getAttribute('data-title') || '')) hide(cell);
+				});
+			});
+		});
+		document.querySelectorAll('strong, b, .cbi-value-title').forEach(function (label) {
+			var v = label.nextSibling;
+			if (!v || !LABEL.test(label.textContent)) return;
+			if (v.nodeType === 1) hide(v);
+			else if (v.nodeType === 3 &amp;&amp; v.nodeValue.trim()) { learn(v.nodeValue); setText(v, ' ' + MASK); }
+		});
+		document.querySelectorAll('header .brand, .rl-name, .cl-name, .nl-name').forEach(hide);
+		document.querySelectorAll('input[type=text], input:not([type])').forEach(function (i) {
+			if (/hostname|ssid|username/i.test((i.name || '') + ' ' + (i.id || ''))) learn(i.value);
+		});
+	}
+	function run() {
+		collect();
+		var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+		while ((n = w.nextNode())) {
+			var p = n.parentNode.nodeName;
+			if (p !== 'SCRIPT' &amp;&amp; p !== 'STYLE' &amp;&amp; p !== 'TEXTAREA') setText(n, scrub(n.nodeValue));
+		}
+		document.querySelectorAll('[title], [data-tooltip], [placeholder]').forEach(function (el) {
+			['title', 'data-tooltip', 'placeholder'].forEach(function (a) {
+				var v = el.getAttribute(a), s = v &amp;&amp; scrub(v);
+				if (v &amp;&amp; s !== v) el.setAttribute(a, s);
+			});
+		});
+		var t = scrub(document.title); if (t !== document.title) document.title = t;
+	}
+	/* fields keep their values (so nothing wrong can be saved) and are painted over instead */
+	var css = document.createElement('style');
+	css.textContent = 'input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]),textarea,select,.cbi-dynlist .item,.cbi-dropdown&gt;ul&gt;li[display]' +
+		'{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;' +
+		'background-image:repeating-linear-gradient(90deg,rgba(128,128,128,.55) 0 7px,transparent 7px 9px)!important;background-size:70% 40%!important;background-position:8px center!important;background-repeat:no-repeat!important}';
+	document.head.appendChild(css);
+	var queued = false, watch = new MutationObserver(function () {
+		if (queued) return;
+		queued = true;
+		Promise.resolve().then(function () { queued = false; run(); });
+	});
+	window.__owtRedact = run;
+	run();
+	watch.observe(document.body, { childList: true, subtree: true, characterData: true });
+	var note = document.createElement('div');
+	note.textContent = 'Redacted. Check the picture before sharing. Reload to undo.';
+	note.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;background:#111;color:#fff;border:1px solid #888;border-radius:8px;padding:8px 14px;font:14px system-ui,sans-serif';
+	document.body.appendChild(note);
+	setTimeout(function () { note.remove(); }, 3500);
+})();
+</pre></details>
+</main>
+<script>
+document.getElementById('bm').addEventListener('click', function (e) { e.preventDefault(); alert('Drag this button to your bookmarks bar, then click it on a LuCI page.'); });
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, v = document.getElementById('bm').getAttribute('href');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this', v); }); else prompt('Copy this', v);
+});
+</script>
+</body>
+</html>
