@@ -3185,7 +3185,7 @@ footer a { color: var(--gold); }
 	h2 { font-size: 19px; }
 	.cbi-section { padding: 0 12px 10px; }
 	.cbi-section > h3 { margin: 0 -12px 8px; padding: 8px 24px; }
-	header #hdr-clock, header #indicators { display: none !important; }
+	header #hdr-clock { display: none !important; }
 }
 
 /* --- Accessibility and small-screen baseline (keep these when restyling) ---- */
@@ -3208,4 +3208,17 @@ footer a { color: var(--gold); }
 	header a.brand { margin-left: 0; }
 	header .hdr-clock { position: absolute; top: 14px; right: max(20px, calc(50% - 590px)); margin: 0; }
 	header #indicators { position: absolute; top: 12px; right: calc(max(20px, calc(50% - 590px)) + 100px); margin: 0; }
+}
+
+/* --- Status badges (Unsaved Changes, Refreshing) stay visible and clickable ---- */
+@media (min-width: 855px) {
+	header #indicators { display: flex; gap: 6px; position: absolute; top: 12px; right: calc(max(20px, calc(50% - 590px)) + 100px); margin: 0; }
+}
+@media (max-width: 854px) {
+	header #indicators { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 6px; position: static; float: none; clear: both; margin: 0; padding: 0 0 4px; }
+}
+@media (max-width: 854px) {
+	header #indicators { flex-direction: row; flex-wrap: wrap; }
+	header #indicators [data-indicator] { display: inline-block; width: auto; flex: 0 0 auto; margin: 0; }
+	header a.brand { margin-left: 0; }
 }

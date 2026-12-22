@@ -3189,7 +3189,7 @@ footer a { color: #1d1a14; }
 	#maincontent { margin: 12px 8px; padding: 18px 14px 10px; box-sizing: border-box; width: auto; }
 	header { box-sizing: border-box; }
 	h2 { font-size: 21px; }
-	header #hdr-clock, header #indicators { display: none !important; }
+	header #hdr-clock { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { header a.brand::after { animation: none; } }
 
@@ -3213,4 +3213,17 @@ footer a { color: #1d1a14; }
 	header a.brand { margin-left: 0; }
 	header .hdr-clock { position: absolute; top: 15px; right: max(18px, calc(50% - 520px)); margin: 0; }
 	header #indicators { position: absolute; top: 13px; right: calc(max(18px, calc(50% - 520px)) + 100px); margin: 0; }
+}
+
+/* --- Status badges (Unsaved Changes, Refreshing) stay visible and clickable ---- */
+@media (min-width: 855px) {
+	header #indicators { display: flex; gap: 6px; position: absolute; top: 13px; right: calc(max(18px, calc(50% - 520px)) + 100px); margin: 0; }
+}
+@media (max-width: 854px) {
+	header #indicators { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 6px; position: static; float: none; clear: both; margin: 0; padding: 0 0 4px; }
+}
+@media (max-width: 854px) {
+	header #indicators { flex-direction: row; flex-wrap: wrap; }
+	header #indicators [data-indicator] { display: inline-block; width: auto; flex: 0 0 auto; margin: 0; }
+	header a.brand { margin-left: 0; }
 }

@@ -3155,7 +3155,7 @@ h2 { color: var(--h0); text-transform: uppercase; letter-spacing: .14em; font-si
 
 .cbi-section .cbi-section, .cbi-value > .cbi-section { background: transparent; border: 0; box-shadow: none; padding: 0; margin: 0; }
 .cbi-value { border-bottom: 2px dotted var(--h2); }
-.cbi-value-title { color: var(--h1); text-transform: uppercase; font-size: 12.5px; letter-spacing: .06em; }
+.cbi-value-title, .cbi-value label.cbi-value-title { color: var(--h0); text-transform: uppercase; font-size: 12.5px; letter-spacing: .06em; }
 
 /* tables */
 .table .th { background: var(--h0); color: var(--h3); border: 0; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
