@@ -1,5 +1,6 @@
 // Fake routers for live themes (made-up data only). The previews and QA run the theme's real
-// owt-live.js and widgets.js against these. Pick one with the URL hash: #busy, #nowifi, #error, #slow.
+// owt-live.js and widgets.js against these. Pick one with the URL hash: #busy, #nowifi, #error, #slow,
+// #guest (two networks on 5 GHz, no local DHCP leases) or #triband.
 const fs = require('fs'), path = require('path');
 
 function fakeRouter(scenario) {
@@ -15,11 +16,13 @@ function fakeRouter(scenario) {
       bytes += 9000000;
       const d = { wan: { statistics: { rx_bytes: bytes, tx_bytes: bytes / 6 } } };
       if (scenario !== 'nowifi') { d['phy0-ap0'] = { devtype: 'wlan' }; d['phy1-ap0'] = { devtype: 'wlan' }; }
+      if (scenario === 'guest') d['phy1-ap1'] = { devtype: 'wlan' };
+      if (scenario === 'triband') d['phy2-ap0'] = { devtype: 'wlan' };
       return d;
     },
-    'luci-rpc getDHCPLeases': () => ({ dhcp_leases: names.slice(0, count).map((n, i) => ({ macaddr: mac(i), hostname: n, ipaddr: '192.168.1.' + (101 + i) })) }),
-    'iwinfo assoclist': dev => stations(dev === 'phy0-ap0' ? 0 : 1),
-    'iwinfo info': dev => (dev === 'phy0-ap0' ? { frequency: 2437, channel: 6 } : { frequency: 5180, channel: 36 })
+    'luci-rpc getDHCPLeases': () => ({ dhcp_leases: names.slice(0, scenario === 'guest' ? 0 : count).map((n, i) => ({ macaddr: mac(i), hostname: n, ipaddr: '192.168.1.' + (101 + i) })) }),
+    'iwinfo assoclist': dev => dev === 'phy1-ap1' || dev === 'phy2-ap0' ? [] : stations(dev === 'phy0-ap0' ? 0 : 1),
+    'iwinfo info': dev => (dev === 'phy0-ap0' ? { frequency: 2437, channel: 6 } : dev === 'phy2-ap0' ? { frequency: 5955, channel: 1 } : { frequency: 5180, channel: 36 })
   };
   return { declare: d => dev => {
     if (scenario === 'error') return Promise.reject(new Error('fixture'));
