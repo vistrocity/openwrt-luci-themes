@@ -11,9 +11,11 @@ cassette	none
 chalkboard	none	
 circadian	light	Picks its palette from the time of day.
 cockpit	light	Reads the progress bars and turns them into dial gauges.
+ferrous	none	
 glass	none	
 greenhouse	none	
 handheld	none	
+kiln	none	
 ledger	none	
 letterpress	none	
 lighthouse	none	
@@ -23,6 +25,7 @@ newsprint	none
 nixie	none	
 observatory	none	
 obsidian	none	
+origami	none	
 paper	none	
 pcb	none	
 pixel	none	
@@ -39,3 +42,4 @@ terrazzo	none
 tidepool	none	
 topo	none	
 typewriter	none	
+woodshop	none	
