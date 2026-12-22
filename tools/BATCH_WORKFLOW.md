@@ -20,6 +20,9 @@ a Friday-morning task merges it unless the owner has commented to stop it. Tags 
 8. Run `node tools/build-site.js` to refresh the GitHub Pages site (`docs/preview/`, `docs/themes/`, `docs/assets/themes.js`). Include the changes in the PR. Add a vibe for each new theme in the `VIBE` map at the top of that script (unlisted slugs fall back to "Modern & playful").
 9. Commit (never commit Reddit drafts or any outreach text), push, open a PR with previews. `main` is protected: merge via PR only (squash).
 
+## Size limit
+`check-theme.sh` fails if the files a theme puts on the router exceed 160 KB (themes are 83 to 116 KB today). Make the theme smaller; raise the limit only with Steve's approval.
+
 ## Checksums
 The installer refuses a theme whose files do not match `tools/checksums.sha256`. After ANY change under `themes/` (including a small fix after `scaffold.py sync`, or a merge conflict in the list) run `tools/checksums.sh` and commit the result; `tools/check-theme.sh` fails while it is stale. `scaffold.py sync` refreshes it too.
 

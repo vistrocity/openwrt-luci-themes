@@ -12,6 +12,7 @@ for a in "$@"; do [ "$a" = "--qa" ] && QA=1 || THEMES="$THEMES $a"; done
 [ -n "$THEMES" ] || { sed -n '2,6p' "$0"; exit 1; }
 FAIL=0
 bad() { echo "  FAIL $1"; FAIL=1; }
+MAX_BYTES="${MAX_BYTES:-163840}"
 for t in $THEMES; do
 	d="$ROOT/themes/luci-theme-$t"; echo "== $t"
 	[ -d "$d" ] || { bad "missing folder"; continue; }
@@ -21,6 +22,9 @@ for t in $THEMES; do
 		"htdocs/luci-static/resources/view/$t/sysauth.js" "ucode/template/themes/$t/header.ut" "ucode/template/themes/$t/footer.ut" "ucode/template/themes/$t/sysauth.ut"; do
 		[ -f "$d/$f" ] || bad "missing $f"
 	done
+	# size budget: what gets copied to the router (small flash is the norm)
+	size=$(find "$d/htdocs" "$d/ucode/template" -type f -exec cat {} + | wc -c)
+	[ "$size" -le "$MAX_BYTES" ] || bad "theme is $((size / 1024)) KB, over the $((MAX_BYTES / 1024)) KB limit"
 	css="$st/cascade.css"
 	python3 - "$css" "$t" <<'PY' || FAIL=1
 import re, sys

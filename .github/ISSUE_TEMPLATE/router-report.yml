@@ -1,0 +1,39 @@
+name: Router report
+description: Tell us how a theme runs on your router, good or bad
+title: "[router] "
+labels: ["router-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        "Works fine" is a useful report too. On the router, run:
+
+        `wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s -- --check`
+
+        Please do not include IP addresses, MAC addresses, Wi-Fi names, host names or passwords, in text or in screenshots.
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the check
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Works, Works with small problems, Broken]
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: The router is used as
+      options: [Main router, Extender or access point, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Browser, phone or desktop, and anything that looks wrong.

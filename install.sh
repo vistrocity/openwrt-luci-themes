@@ -60,6 +60,7 @@ check() {
 	fi
 	[ -f /etc/openwrt_release ] && ( . /etc/openwrt_release
 		echo "Router: $DISTRIB_DESCRIPTION"
+		[ -f /tmp/sysinfo/model ] && echo "Model: $(cat /tmp/sysinfo/model)"
 		case "$DISTRIB_RELEASE" in 25.12*|SNAPSHOT) ;; *) echo "  note  these themes are made for OpenWrt 25.12" ;; esac )
 	for f in "/www/luci-static/$THEME/cascade.css" "/www/luci-static/$THEME/mobile.css" "/www/luci-static/$THEME/logo.svg" \
 		"/www/luci-static/resources/menu-$THEME.js" "/www/luci-static/resources/view/$THEME/sysauth.js" \

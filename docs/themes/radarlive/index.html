@@ -29,7 +29,7 @@
   <h2>Scripts</h2>
   <p><span class="badge js">JS · live</span> Draws connected Wi-Fi devices on a live radar (read-only). It reads live router data through your logged-in LuCI session and cannot change settings. It needs <code>--js</code> to install.</p><p>The only calls live themes may make: <code>system info</code>, <code>network.device status</code>, <code>luci-rpc getDHCPLeases</code>, <code>iwinfo assoclist</code>, <code>iwinfo info</code>.</p>
   <h2>Install</h2>
-  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 116 KB of files.</p>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About 116 KB of files. <a href="https://github.com/vistrocity/openwrt-luci-themes/blob/main/COMPATIBILITY.md" rel="noopener">Tried routers</a> · <a href="https://github.com/vistrocity/openwrt-luci-themes/issues/new?template=router-report.yml" rel="noopener">Report yours</a></p>
   <p class="cmd-label">Install</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s radarlive --js</code><button class="btn small" type="button" data-copy>Copy</button></div>
   <p class="cmd-label">Preview the changes first (changes nothing)</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s radarlive --dry-run</code><button class="btn small" type="button" data-copy>Copy</button></div>
   <p class="cmd-label">Remove it again</p><div class="cmd"><code>wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s radarlive --uninstall</code><button class="btn small" type="button" data-copy>Copy</button></div>

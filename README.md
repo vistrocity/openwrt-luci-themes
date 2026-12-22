@@ -43,6 +43,10 @@ sh /tmp/install.sh aquarium --uninstall     # remove it; switches back to bootst
 
 Before installing, the script compares the theme's files with `tools/checksums.sha256` and stops if they differ. The list comes in the same download as the files, so this catches damaged or half-changed downloads; it does not protect against someone who can change the repository itself. To pin exactly what you reviewed, use `REF=<full commit id>`.
 
+## Compatibility
+
+[COMPATIBILITY.md](COMPATIBILITY.md) lists the routers these themes have been tried on. Yours not there, or something broken? [Send a router report](https://github.com/vistrocity/openwrt-luci-themes/issues/new?template=router-report.yml).
+
 ## Latest drop
 
 <!-- GALLERY:START -->

@@ -76,7 +76,7 @@ module.exports = function themePages(ROOT, themes) {
   <h2>Scripts</h2>
   ${scripts}
   <h2>Install</h2>
-  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About ${kb} KB of files.</p>
+  <p>On the router, over SSH as root. Made for OpenWrt 25.12. About ${kb} KB of files. <a href="${REPO}/blob/main/COMPATIBILITY.md" rel="noopener">Tried routers</a> · <a href="${REPO}/issues/new?template=router-report.yml" rel="noopener">Report yours</a></p>
   ${row('Install', cmd(flag))}
   ${row('Preview the changes first (changes nothing)', cmd(' --dry-run'))}
   ${row('Remove it again', cmd(' --uninstall'))}
