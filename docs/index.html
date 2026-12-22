@@ -21,7 +21,6 @@
     <a href="#themes">Themes</a>
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
-    <a href="redact/index.html">Redact screenshots</a>
     <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a>
     <button class="icon-btn" id="mode" type="button" aria-label="Switch between light and dark page" title="Light / dark"><span aria-hidden="true" id="mode-ico">☾</span></button>
   </nav>
@@ -94,6 +93,7 @@
   <details><summary>How do I go back to the default?</summary><p>Open <b>System → System → Language and Style</b> and pick the stock theme. Nothing else is changed. To remove a theme's files too, run the installer with <code>--uninstall</code>.</p></details>
   <details><summary>What does the JS badge mean?</summary><p>Most themes are pure CSS. A theme with the <b>JS</b> badge also ships a small script (for example dial gauges or a time-of-day palette). Scripts run in your logged-in admin session, so every one is checked by an audit script: no network calls, no storage, no <code>eval</code>, no external URLs. Themes tagged <b>JS · live</b> additionally read live router data (read-only, through LuCI's own session) and need an explicit <code>--js</code> flag to install. If you'd rather keep it CSS-only, use the "No JS" filter.</p></details>
   <details><summary>Are the previews real?</summary><p>They are live pages using each theme's actual stylesheet, filled with made-up data. Nothing is read from a router.</p></details>
+  <details><summary>Can I hide private details in a screenshot?</summary><p>Yes, if you want to. An optional browser bookmark hides IP addresses, device names and Wi-Fi names on a LuCI page before you take the picture: <a href="redact/index.html">get the redact bookmark</a>.</p></details>
   <details><summary>Can I request or contribute a theme?</summary><p>Yes: open an issue or a pull request on <a href="https://github.com/vistrocity/openwrt-luci-themes" rel="noopener">GitHub</a>. The rule for every theme is a real redesign (not a recolour), its own logo, no third-party brands or characters, and it has to stay usable on a phone.</p></details>
 </section>
 </main>
