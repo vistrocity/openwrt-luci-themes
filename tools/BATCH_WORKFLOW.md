@@ -22,3 +22,14 @@ a Friday-morning task merges it unless the owner has commented to stop it. Tags 
 
 ## JavaScript tiers
 `tools/js-tier.py` classifies every theme (none / light / live) into `tools/js-tiers.txt`; `check-theme.sh` fails if the file is stale and `build-site.js` refreshes it. Header clocks do not count as scripts. Anything that uses `L.rpc`/ubus is classed `live`: the installer then needs `--js`, and the site shows a `JS · live` badge. Give a new scripted theme a one-line note in the `NOTES` map at the top of `tools/js-tier.py`.
+
+### Making a theme live
+
+1. Copy `tools/lib/owt-live.js` unchanged to `themes/luci-theme-<slug>/htdocs/luci-static/resources/<slug>/owt-live.js`.
+2. Put widget code in other files under `resources/<slug>/` and get data with `'require <slug>.owt-live as live';`.
+3. Make the theme's `install.sh` copy those files (and remember it can be run on its own, without the top-level `--js` check).
+4. Network text is untrusted: use `textContent`. No `innerHTML`, no `E()`, no `dom.` in live widget code.
+5. Run `tools/check-theme.sh <slug>`, `tools/test-audit.sh` and `node tools/test-live.js`.
+
+Router calls are limited to `tools/lib/live-allowlist.txt`. Do not add to it without the repo owner's approval.
+The audit is a pattern scan, not a sandbox, so still read every live theme's code before merging.

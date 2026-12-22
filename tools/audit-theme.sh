@@ -1,7 +1,8 @@
 #!/bin/sh
 # Security audit for theme files: a theme's JavaScript and templates run in the browser with the
 # logged-in admin's rights, so they must stay boring. Fails on network calls, dynamic code, storage,
-# external URLs, unexpected script tags, downloads in per-theme shell scripts, and unexpected file types.
+# external URLs, unexpected script tags, downloads in per-theme shell scripts, unexpected file types,
+# router data access outside the shared read-only helper, and server-side template code beyond a short list.
 #
 #   tools/audit-theme.sh <slug> [slug...]      or:  tools/audit-theme.sh --all
 # This is a pattern scan, not a formal review. Run by tools/check-theme.sh for every theme.
@@ -13,7 +14,7 @@ RC=0
 for t in "$@"; do
 	d="$ROOT/themes/luci-theme-$t"
 	[ -d "$d" ] || { echo "audit $t: missing folder"; RC=1; continue; }
-	python3 - "$d" "$t" <<'PY' || RC=1
+	OWT_ROOT="$ROOT" python3 - "$d" "$t" <<'PY' || RC=1
 import os, re, sys
 d, t = sys.argv[1], sys.argv[2]
 problems = []
@@ -68,6 +69,80 @@ for root, _, files in os.walk(d):
                 if 'raw.githubusercontent.com/vistrocity/openwrt-luci-themes' in u: continue
                 if 'github.com/openwrt/luci' in u or 'openwrt.org' in u: continue
                 problems.append('%s: external URL %s' % (rel, u[:80]))
+# ---- router data (rules for the JS tiers; see tools/BATCH_WORKFLOW.md) ----
+TOOLS = os.path.join(os.environ['OWT_ROOT'], 'tools', 'lib')
+res = os.path.join(d, 'htdocs', 'luci-static', 'resources')
+helper = os.path.join(res, t, 'owt-live.js')
+is_live = os.path.isfile(helper)
+
+def read(path):
+    return open(path, encoding='utf-8', errors='replace').read()
+
+if is_live:
+    canon = read(os.path.join(TOOLS, 'owt-live.js'))
+    if read(helper) != canon:
+        problems.append('owt-live.js differs from tools/lib/owt-live.js (copy it, never edit it in a theme)')
+    allowed = set()
+    for line in read(os.path.join(TOOLS, 'live-allowlist.txt')).split('\n'):
+        if line.strip() and not line.startswith('#'):
+            allowed.add(tuple(line.split()))
+    declared = set(re.findall(r"rpc\.declare\(\{\s*object:\s*'([^']+)',\s*method:\s*'([^']+)'", canon))
+    if declared != allowed or len(re.findall(r'rpc\.declare', canon)) != len(allowed):
+        problems.append('tools/lib/owt-live.js does not match tools/lib/live-allowlist.txt')
+    if 'owt-live.js' not in read(os.path.join(d, 'install.sh')):
+        problems.append('install.sh does not copy owt-live.js to the router')
+
+# everything a theme's script could use to reach the router by itself
+ROUTER = [(r'\brpc\b', 'rpc (only tools/lib/owt-live.js may call the router)'), (r'\bubus\b', 'ubus'),
+          (r'\bL\s*\[', 'computed L[...] access'), (r'\bL\.(Request|Poll|rpc|uci|fs|network)\b', 'direct LuCI data access')]
+# Strings from the network must never be parsed as HTML. LuCI's E() and dom helpers do that with plain strings.
+MARKUP = [(r'\b(innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|DOMParser|srcdoc)\b', 'HTML parsing of strings'),
+          (r'(?<![\w.])E\s*\(', 'E() (treats a string child as HTML)'), (r'\bdom\.', 'LuCI dom helpers')]
+BASE_MODULES = {'baseclass', 'ui', 'view'}
+
+def check_js(label, code, stock):
+    for rx, name in ROUTER + ([] if stock or not is_live else MARKUP):
+        if re.search(rx, code):
+            problems.append('%s: %s' % (label, name))
+    modules = re.findall(r"""['"]require\s+([\w.\-]+)""", code) + re.findall(r"""L\.require\(\s*['"]([\w.\-]+)['"]""", code)
+    for mod in modules:
+        if mod in BASE_MODULES or mod == 'menu-' + t or mod == t + '.sysauth':
+            continue
+        if is_live and not stock and mod.startswith(t + '.'):
+            continue
+        problems.append('%s: requires module "%s"' % (label, mod))
+    if re.search(r'L\.require\(\s*[^\'")\s]', code):
+        problems.append('%s: L.require() with a computed name' % label)
+
+for root, _, files in os.walk(res):
+    for fn in files:
+        p = os.path.join(root, fn)
+        if not fn.endswith('.js') or p == helper:
+            continue
+        rel = os.path.relpath(p, res)
+        check_js(rel, read(p), rel in ('menu-%s.js' % t, 'view/%s/sysauth.js' % t))
+
+# templates run on the router as root, so their server-side code gets an allow-list
+tdir = os.path.join(d, 'ucode', 'template', 'themes', t)
+for fn in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
+    if not fn.endswith('.ut'):
+        continue
+    text = read(os.path.join(tdir, fn))
+    for m in re.finditer(r'<script[^>]*>(.*?)</script>', text, re.S):
+        check_js(fn + ' inline', m.group(1), False)
+    markup = re.sub(r'<script[^>]*>.*?</script>', '', text, flags=re.S)
+    code = '\n'.join(re.findall(r'\{%(.*?)%\}', markup, re.S) + re.findall(r'\{\{(.*?)\}\}', markup, re.S))
+    code = re.sub(r"ubus\.call\(\s*'system'\s*,\s*'board'\s*\)", '', code)
+    code = re.sub(r"import\s*\{\s*getuid\s*,\s*getspnam\s*\}\s*from\s*'luci\.core'\s*;", '', code)
+    code = re.sub(r"include\(\s*'(header|footer)'\s*,\s*\{\s*blank_page:\s*true\s*\}\s*\)", '', code)
+    code = re.sub(r"include\(\s*'(header|footer)'\s*\)", '', code)
+    for rx, name in [(r'\bubus\b', 'ubus call other than system board'), (r'\bimport\b', 'import'),
+                     (r'\b(require|include|render|loadfile|loadstring|system|exec|popen|call)\s*\(', 'server-side code loading or execution'),
+                     (r'\bfs\b', 'filesystem access')]:
+        for hit in re.finditer(rx, code):
+            if hit.group(0).startswith('require') and re.match(r"require\(\s*'ui'\s*\)", code[hit.start():]):
+                continue
+            problems.append('%s: %s' % (fn, name))
 print('audit %s: %s' % (t, 'OK' if not problems else 'FAIL'))
 for x in sorted(set(problems)): print('  ' + x)
 sys.exit(1 if problems else 0)

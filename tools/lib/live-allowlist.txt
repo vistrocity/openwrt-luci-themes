@@ -1,0 +1,7 @@
+# The only ubus calls a live theme may make: "object method", one per line. All read-only.
+# tools/audit-theme.sh requires tools/lib/owt-live.js to declare exactly these.
+# Adding a line needs a written reason and the repo owner's approval.
+system info
+network.device status
+luci-rpc getDHCPLeases
+iwinfo assoclist

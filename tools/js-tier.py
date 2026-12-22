@@ -20,7 +20,7 @@ NOTES = {
     'cockpit': 'Reads the progress bars and turns them into dial gauges.',
     'circadian': 'Picks its palette from the time of day.',
 }
-LIVE_RX = re.compile(r'\bL\.rpc\b|\brpc\.declare\b|/ubus\b|\bubus\b|L\.Request|L\.poll', re.I)
+LIVE_RX = re.compile(r'\bL\.rpc\b|\brpc\.declare\b|require rpc\b|owt-live|/ubus\b|\bubus\b|L\.Request|L\.poll', re.I)
 CLOCK_RX = re.compile(r"getElementById\('[a-z-]*(clock|stamp)'\)")
 
 def inline_scripts(text):
@@ -45,8 +45,9 @@ def classify(slug):
             rel = os.path.relpath(os.path.join(root, fn), stat)
             if re.fullmatch(r'resources/menu-[a-z0-9]+\.js', rel) or re.fullmatch(r'resources/view/[a-z0-9]+/sysauth\.js', rel): 
                 txt = open(os.path.join(root, fn), encoding='utf-8').read()
-                if LIVE_RX.search(txt) and 'menu-' not in fn: live = True
+                if LIVE_RX.search(txt): live = True
                 continue
+            if fn == 'owt-live.js': live = True
             extra.append(open(os.path.join(root, fn), encoding='utf-8').read())
     if any(LIVE_RX.search(b) for b in extra): live = True
     tier = 'live' if live else ('light' if extra else 'none')
