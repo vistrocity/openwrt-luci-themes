@@ -113,7 +113,9 @@ function mount(host) {
 		scale.textContent = rate(top);
 		half.textContent = rate(top / 2);
 		[ 'down', 'up' ].forEach(function(k) {
-			values[k].textContent = rate(t[k]);
+			/* one sample can have no rate (tab just shown again, counter reset): keep the last recent one */
+			var newest = points[points.length - 1];
+			values[k].textContent = rate(t[k] == null && newest && data.at - newest.at <= GAP ? newest[k] : t[k]);
 			peaks[k].textContent = points.length ? 'peak ' + rate(high[k]) : '';
 			lines[k].setAttribute('d', trace(points, k, data.at, top));
 			/* the pen rests on the newest reading; a zero-length stroke with round caps stays round */
