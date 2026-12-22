@@ -3166,3 +3166,10 @@ footer a { color: var(--teal); }
 @media (prefers-reduced-motion: reduce) {
 	* { transition: none !important; animation: none !important; }
 }
+
+/* --- Wide screens: the header lines up with the page --------------------------- */
+@media (min-width: 855px) {
+	header { padding-left: max(22px, calc(50% - 520px)); padding-right: max(22px, calc(50% - 520px)); }
+	header a.brand { margin-left: 0; }
+	header .hdr-clock { position: absolute; top: 16px; right: max(22px, calc(50% - 520px)); margin: 0; }
+}

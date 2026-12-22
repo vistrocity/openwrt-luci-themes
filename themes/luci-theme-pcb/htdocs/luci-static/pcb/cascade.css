@@ -3201,3 +3201,11 @@ footer a { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
 	* { transition: none !important; animation: none !important; }
 }
+
+/* --- Wide screens: the header lines up with the page --------------------------- */
+@media (min-width: 855px) {
+	header { padding-left: max(20px, calc(50% - 590px)); padding-right: max(20px, calc(50% - 590px)); }
+	header a.brand { margin-left: 0; }
+	header .hdr-clock { position: absolute; top: 14px; right: max(20px, calc(50% - 590px)); margin: 0; }
+	header #indicators { position: absolute; top: 12px; right: calc(max(20px, calc(50% - 590px)) + 100px); margin: 0; }
+}
