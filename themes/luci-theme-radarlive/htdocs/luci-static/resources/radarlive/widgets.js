@@ -32,6 +32,11 @@ function spread(mac) {
 	return (Math.imul(h ^ (h >>> 15), 2246822519) >>> 0) / 4294967296;
 }
 
+/* A locally administered address is one the device made up (the privacy setting on phones). */
+function fallbackName(mac) {
+	return ('26AE'.indexOf(mac.charAt(1)) >= 0 && mac.length > 1 ? 'private address ' : 'unnamed ') + mac.slice(-5);
+}
+
 /* Strong signal sits near the centre. */
 function distance(signal) {
 	var weak = Math.min(1, Math.max(0, (-signal - 35) / 50));
@@ -78,7 +83,7 @@ function draw(plot, list, data) {
 
 	data.clients.slice().sort(function(a, b) { return b.signal - a.signal; }).forEach(function(c) {
 		var i = sectors.ofRadio[c.radio] || 0;
-		var name = c.name || 'unnamed ' + c.mac.slice(-5);
+		var name = c.name || fallbackName(c.mac);
 		var p = point(i * width - 90 + width * (0.12 + 0.76 * spread(c.mac)), distance(c.signal));
 		var mbit = Math.max(c.rxRate, c.txRate) / 1000;
 		var dot = svg(plot, 'circle', { cx: p[0], cy: p[1], r: (3.8 + Math.min(1, mbit / 600) * 3.2).toFixed(1), 'class': 'rl-blip rl-r' + (i % 3) });

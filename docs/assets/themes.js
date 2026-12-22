@@ -539,6 +539,18 @@ window.THEMES = [
   "js": "live",
   "jsNote": "Draws connected Wi-Fi devices on a live radar (read-only).",
   "clock": true
+ },
+ {
+  "slug": "seismographlive",
+  "name": "SeismographLive",
+  "mode": "Light",
+  "vibe": "Instruments",
+  "blurb": "Seismograph with a live traffic chart on the overview: download and upload over the last three minutes. Reads router data, read-only.",
+  "date": "2026-12-22",
+  "sidebar": false,
+  "js": "live",
+  "jsNote": "Draws download and upload on a live chart (read-only).",
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];

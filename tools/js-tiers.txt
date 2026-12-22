@@ -34,6 +34,7 @@ radar	none
 radarlive	live	Draws connected Wi-Fi devices on a live radar (read-only).
 retro	none	
 seismograph	none	
+seismographlive	live	Draws download and upload on a live chart (read-only).
 subway	none	
 sumie	none	
 synthwave	none	

@@ -27,12 +27,14 @@ var rpc=(function fakeRouter(scenario) {
   const mac = i => '02:00:5E:10:00:' + (16 + i * 11).toString(16).toUpperCase();
   const stations = band => names.slice(0, count).map((n, i) => ({ mac: mac(i), signal: -38 - (i * 17) % 46, rx: { rate: 60000 + (i * 97000) % 600000 }, tx: { rate: 120000 + (i * 53000) % 500000 } }))
     .filter((_, i) => (i % 3 === 0 ? 0 : 1) === band);
-  let bytes = 0;
+  let down = 0, up = 0, n = 0;
   const reply = {
     'system info': () => ({ uptime: 1054291, load: [7208, 5243, 1966], memory: { total: 507510784, free: 180000000, available: 340000000, buffered: 0 } }),
     'network.device status': () => {
-      bytes += 9000000;
-      const d = { wan: { statistics: { rx_bytes: bytes, tx_bytes: bytes / 6 } } };
+      n++;
+      down += 5000000 + 3000000 * Math.sin(n / 4) + 900000 * Math.sin(n * 1.7) + (n % 23 < 4 ? 6000000 : 0);
+      up += 900000 + 500000 * Math.sin(n / 6 + 2) + 200000 * Math.sin(n * 2.3);
+      const d = { wan: { statistics: { rx_bytes: down, tx_bytes: up } } };
       if (scenario !== 'nowifi') { d['phy0-ap0'] = { devtype: 'wlan' }; d['phy1-ap0'] = { devtype: 'wlan' }; }
       if (scenario === 'guest') d['phy1-ap1'] = { devtype: 'wlan' };
       if (scenario === 'triband') d['phy2-ap0'] = { devtype: 'wlan' };
@@ -48,7 +50,20 @@ var rpc=(function fakeRouter(scenario) {
     return Promise.resolve(reply[d.object + ' ' + d.method](dev));
   } };
 })(location.hash.slice(1));
-var live=(function(baseclass,rpc){'use strict';
+var clock=(function fakeClock(warmup) {
+  let offset = -warmup * 3000;
+  return {
+    Date: { now: () => window.Date.now() + offset },
+    window: {
+      setTimeout: (fn, ms) => {
+        if (warmup > 0) { warmup--; offset += ms; return window.setTimeout(fn, 0); }
+        return window.setTimeout(fn, ms);
+      },
+      clearTimeout: id => window.clearTimeout(id)
+    }
+  };
+})(55);
+var live=(function(baseclass,rpc,Date,window){'use strict';
 'require baseclass';
 'require rpc';
 
@@ -252,7 +267,7 @@ return baseclass.extend({
 		};
 	}
 });
-})(baseclass,rpc);
+})(baseclass,rpc,clock.Date,clock.window);
 var widgets=(function(baseclass,live){'use strict';
 'require baseclass';
 'require radarlive.owt-live as live';
@@ -285,6 +300,11 @@ function spread(mac) {
 	var h = 2166136261;
 	for (var i = 0; i < mac.length; i++) h = Math.imul(h ^ mac.charCodeAt(i), 16777619);
 	return (Math.imul(h ^ (h >>> 15), 2246822519) >>> 0) / 4294967296;
+}
+
+/* A locally administered address is one the device made up (the privacy setting on phones). */
+function fallbackName(mac) {
+	return ('26AE'.indexOf(mac.charAt(1)) >= 0 && mac.length > 1 ? 'private address ' : 'unnamed ') + mac.slice(-5);
 }
 
 /* Strong signal sits near the centre. */
@@ -333,7 +353,7 @@ function draw(plot, list, data) {
 
 	data.clients.slice().sort(function(a, b) { return b.signal - a.signal; }).forEach(function(c) {
 		var i = sectors.ofRadio[c.radio] || 0;
-		var name = c.name || 'unnamed ' + c.mac.slice(-5);
+		var name = c.name || fallbackName(c.mac);
 		var p = point(i * width - 90 + width * (0.12 + 0.76 * spread(c.mac)), distance(c.signal));
 		var mbit = Math.max(c.rxRate, c.txRate) / 1000;
 		var dot = svg(plot, 'circle', { cx: p[0], cy: p[1], r: (3.8 + Math.min(1, mbit / 600) * 3.2).toFixed(1), 'class': 'rl-blip rl-r' + (i % 3) });

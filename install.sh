@@ -2,7 +2,7 @@
 # Install a theme from GitHub straight onto an OpenWrt router.
 #
 #   sh install.sh <theme> [--js]
-#   themes: rack blueprint teletext aquarium obsidian glass mission terminal synthwave pixel circadian neobrutalism paper retro sumie topo handheld nixie subway chalkboard ledger bauhaus cockpit cassette radar newsprint typewriter pcb seismograph apothecary atomic observatory greenhouse terrazzo lighthouse botanical arcade letterpress tidepool brutalist origami woodshop kiln ferrous radarlive
+#   themes: rack blueprint teletext aquarium obsidian glass mission terminal synthwave pixel circadian neobrutalism paper retro sumie topo handheld nixie subway chalkboard ledger bauhaus cockpit cassette radar newsprint typewriter pcb seismograph apothecary atomic observatory greenhouse terrazzo lighthouse botanical arcade letterpress tidepool brutalist origami woodshop kiln ferrous radarlive seismographlive
 #
 # Public repo:
 #   wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s aquarium
@@ -11,7 +11,7 @@
 #   GITHUB_TOKEN=<token>    read-only token, needed only while the repo is private
 #   OWT_TARBALL=<file>      use a local repo tarball instead of downloading (offline installs, testing)
 set -e
-THEMES="rack blueprint teletext aquarium obsidian glass mission terminal synthwave pixel circadian neobrutalism paper retro sumie topo handheld nixie subway chalkboard ledger bauhaus cockpit cassette radar newsprint typewriter pcb seismograph apothecary atomic observatory greenhouse terrazzo lighthouse botanical arcade letterpress tidepool brutalist origami woodshop kiln ferrous radarlive"
+THEMES="rack blueprint teletext aquarium obsidian glass mission terminal synthwave pixel circadian neobrutalism paper retro sumie topo handheld nixie subway chalkboard ledger bauhaus cockpit cassette radar newsprint typewriter pcb seismograph apothecary atomic observatory greenhouse terrazzo lighthouse botanical arcade letterpress tidepool brutalist origami woodshop kiln ferrous radarlive seismographlive"
 THEME=""; ALLOW_JS="${OWT_ALLOW_JS:-}"
 for a in "$@"; do
 	case "$a" in
