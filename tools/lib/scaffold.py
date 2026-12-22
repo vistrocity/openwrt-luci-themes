@@ -184,6 +184,9 @@ def sync():
     names = ', '.join('`%s`' % x for x in slugs)
     s, n = re.subn(r'<!-- NAMES:START -->.*?<!-- NAMES:END -->', lambda m: '<!-- NAMES:START -->' + names + '<!-- NAMES:END -->', s, flags=re.S); assert n == 1
     open(p, 'w', encoding='utf-8').write(s)
+    # js-tiers.txt and the checksum list must describe the files as they are now
+    subprocess.check_call([sys.executable, os.path.join(ROOT, 'tools', 'js-tier.py')], stdout=subprocess.DEVNULL)
+    subprocess.check_call(['sh', os.path.join(ROOT, 'tools', 'checksums.sh')])
     print('synced %d themes' % len(slugs))
 
 

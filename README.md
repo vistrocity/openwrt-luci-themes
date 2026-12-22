@@ -27,6 +27,22 @@ wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/
 
 Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`, `origami`, `woodshop`, `kiln`, `ferrous`, `radarlive`, `seismographlive`, `cockpitlive`, `nixielive`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
 
+## Check, preview and remove
+
+The same script can look before it changes anything, and undo what it did. Run it on the router:
+
+```sh
+wget -O /tmp/install.sh https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh
+sh /tmp/install.sh --list                   # all themes, with JavaScript tags
+sh /tmp/install.sh aquarium --dry-run       # what would be copied and set; changes nothing
+sh /tmp/install.sh --check                  # health check of the theme in use
+sh /tmp/install.sh aquarium --uninstall     # remove it; switches back to bootstrap if it was in use
+```
+
+`--list` and `--dry-run` download the repository to `/tmp`; `--check` and `--uninstall` work offline.
+
+Before installing, the script compares the theme's files with `tools/checksums.sha256` and stops if they differ. The list comes in the same download as the files, so this catches damaged or half-changed downloads; it does not protect against someone who can change the repository itself. To pin exactly what you reviewed, use `REF=<full commit id>`.
+
 ## Latest drop
 
 <!-- GALLERY:START -->
