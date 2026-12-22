@@ -3173,3 +3173,9 @@ footer a { color: #1d5236; }
 @media (prefers-reduced-motion: reduce) {
 	* { transition: none !important; animation: none !important; }
 }
+
+/* --- Wide screens: the header lines up with the page --------------------------- */
+@media (min-width: 855px) {
+	header { padding-left: max(10px, calc(50% - 520px)); padding-right: max(10px, calc(50% - 520px)); }
+	header a.brand { margin-left: 0; }
+}
