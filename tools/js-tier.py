@@ -17,6 +17,7 @@ THEMES = os.path.join(ROOT, 'themes')
 OUT = os.path.join(ROOT, 'tools', 'js-tiers.txt')
 # one short sentence per theme that has scripts; shown on the site. Unlisted themes get a generic line.
 NOTES = {
+    'radarlive': 'Draws connected Wi-Fi devices on a live radar (read-only).',
     'cockpit': 'Reads the progress bars and turns them into dial gauges.',
     'circadian': 'Picks its palette from the time of day.',
 }

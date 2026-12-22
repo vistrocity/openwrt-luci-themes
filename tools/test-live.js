@@ -18,6 +18,7 @@ function router(o = {}) {
     'network.device status': () => { bytes += 1000000; return Object.assign({ wan: { statistics: { rx_bytes: bytes, tx_bytes: bytes / 10 } } },
       opt.wifi ? { 'phy0-ap0': { devtype: 'wlan' }, 'phy1-ap0': { devtype: 'wlan' } } : {}); },
     'luci-rpc getDHCPLeases': () => ({ dhcp_leases: [{ macaddr: '02:00:5e:10:00:01', hostname: opt.hostname, ipaddr: '192.168.1.10' }] }),
+    'iwinfo info': dev => ({ ssid: 'home', bssid: '02:00:5e:00:00:01', frequency: dev === 'phy0-ap0' ? 2437 : 5180, channel: dev === 'phy0-ap0' ? 6 : 36 }),
     'iwinfo assoclist': dev => dev === 'phy0-ap0' ? [{ mac: '02:00:5E:10:00:01', signal: -50, rx: { rate: 1000 }, tx: { rate: 2000 } }] : []
   };
   const rpc = { declare: d => (...args) => {
@@ -53,6 +54,10 @@ const tests = {
     assert.strictEqual(d.system.memory.percent, 40); assert.strictEqual(d.system.load[0], 1);
     assert.strictEqual(d.traffic.device, 'wan'); assert.strictEqual(d.traffic.down, 4e6);
     assert.strictEqual(d.clients[0].name, 'laptop'); assert.strictEqual(d.clients[0].radio, 'phy0-ap0');
+  },
+  async 'bands are labelled and nothing else about the radio is kept'() {
+    const r = router(); let d; r.mod.subscribe(x => { d = x; }); await r.advance(100);
+    assert.deepStrictEqual(d.radios, [{ radio: 'phy0-ap0', band: '2.4', channel: 6 }, { radio: 'phy1-ap0', band: '5', channel: 36 }]);
   },
   async 'three widgets share one round'() {
     const r = router(); for (let i = 0; i < 3; i++) r.mod.subscribe(() => {}, { interval: 5000 }); await r.advance(100);

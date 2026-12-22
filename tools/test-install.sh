@@ -23,7 +23,9 @@ export UCI_LOG="$W/uci.log" PATH="$W/bin:$PATH" OWT_TARBALL="$W/repo.tgz"
 RC=0
 for t in "$@"; do
 	: > "$UCI_LOG"; echo "== install $t"
-	sh "$ROOT/install.sh" "$t" || { echo "  FAIL installer exited non-zero"; RC=1; continue; }
+	# live themes need --js
+	js=""; grep -q "^$t	live	" "$ROOT/tools/js-tiers.txt" && js="--js"
+	sh "$ROOT/install.sh" "$t" $js || { echo "  FAIL installer exited non-zero"; RC=1; continue; }
 	for p in "/www/luci-static/$t/cascade.css" "/www/luci-static/$t/mobile.css" "/www/luci-static/$t/logo.svg" "/www/luci-static/resources/menu-$t.js" \
 		"/www/luci-static/resources/view/$t/sysauth.js" "/usr/share/ucode/luci/template/themes/$t/header.ut" \
 		"/usr/share/ucode/luci/template/themes/$t/footer.ut" "/usr/share/ucode/luci/template/themes/$t/sysauth.ut"; do
@@ -33,6 +35,13 @@ for t in "$@"; do
 	grep -qE "set luci.themes.[A-Za-z0-9]+=/luci-static/$t" "$UCI_LOG" || { echo "  FAIL theme not registered"; RC=1; }
 	grep -q "commit luci" "$UCI_LOG" || { echo "  FAIL uci commit missing"; RC=1; }
 	cmp -s "$ROOT/themes/luci-theme-$t/htdocs/luci-static/$t/cascade.css" "/www/luci-static/$t/cascade.css" || { echo "  FAIL installed css differs from repo"; RC=1; }
+done
+# every script file of a live theme must reach the router
+for t in "$@"; do
+	[ -d "$ROOT/themes/luci-theme-$t/htdocs/luci-static/resources/$t" ] || continue
+	for f in "$ROOT/themes/luci-theme-$t/htdocs/luci-static/resources/$t"/*.js; do
+		cmp -s "$f" "/www/luci-static/resources/$t/$(basename "$f")" || { echo "  FAIL $t: $(basename "$f") not installed"; RC=1; }
+	done
 done
 # JS gate: pretend the first theme is a "live" JS theme in the downloaded copy
 T1="$1"

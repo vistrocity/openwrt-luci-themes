@@ -1,0 +1,45 @@
+// Fake routers for live themes (made-up data only). The previews and QA run the theme's real
+// owt-live.js and widgets.js against these. Pick one with the URL hash: #busy, #nowifi, #error, #slow.
+const fs = require('fs'), path = require('path');
+
+function fakeRouter(scenario) {
+  const names = ['laptop', 'phone', 'smart-tv', 'tablet', 'printer', 'speaker', '', 'console', 'e-reader', 'desk-pc', 'camera', 'watch', 'phone-2', 'laptop-2'];
+  const count = scenario === 'busy' ? names.length : 7;
+  const mac = i => '02:00:5E:10:00:' + (16 + i * 11).toString(16).toUpperCase();
+  const stations = band => names.slice(0, count).map((n, i) => ({ mac: mac(i), signal: -38 - (i * 17) % 46, rx: { rate: 60000 + (i * 97000) % 600000 }, tx: { rate: 120000 + (i * 53000) % 500000 } }))
+    .filter((_, i) => (i % 3 === 0 ? 0 : 1) === band);
+  let bytes = 0;
+  const reply = {
+    'system info': () => ({ uptime: 1054291, load: [7208, 5243, 1966], memory: { total: 507510784, free: 180000000, available: 340000000, buffered: 0 } }),
+    'network.device status': () => {
+      bytes += 9000000;
+      const d = { wan: { statistics: { rx_bytes: bytes, tx_bytes: bytes / 6 } } };
+      if (scenario !== 'nowifi') { d['phy0-ap0'] = { devtype: 'wlan' }; d['phy1-ap0'] = { devtype: 'wlan' }; }
+      return d;
+    },
+    'luci-rpc getDHCPLeases': () => ({ dhcp_leases: names.slice(0, count).map((n, i) => ({ macaddr: mac(i), hostname: n, ipaddr: '192.168.1.' + (101 + i) })) }),
+    'iwinfo assoclist': dev => stations(dev === 'phy0-ap0' ? 0 : 1),
+    'iwinfo info': dev => (dev === 'phy0-ap0' ? { frequency: 2437, channel: 6 } : { frequency: 5180, channel: 36 })
+  };
+  return { declare: d => dev => {
+    if (scenario === 'error') return Promise.reject(new Error('fixture'));
+    if (scenario === 'slow') return new Promise(() => {});
+    return Promise.resolve(reply[d.object + ' ' + d.method](dev));
+  } };
+}
+
+// A <script> that stands in for LuCI's module loader on a mock page.
+function liveScript(themeDir, slug) {
+  const res = path.join(themeDir, 'htdocs', 'luci-static', 'resources', slug);
+  if (!fs.existsSync(path.join(res, 'owt-live.js'))) return '';
+  const src = f => fs.readFileSync(path.join(res, f), 'utf8');
+  return `<script>(function(){
+var baseclass={extend:function(o){return o}};
+var rpc=(${fakeRouter.toString()})(location.hash.slice(1));
+var live=(function(baseclass,rpc){${src('owt-live.js')}})(baseclass,rpc);
+var widgets=(function(baseclass,live){${src('widgets.js')}})(baseclass,live);
+widgets.__init__();
+})();</script>`;
+}
+
+module.exports = { liveScript };

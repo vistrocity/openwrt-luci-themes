@@ -13,7 +13,7 @@ fs.readFileSync(path.join(ROOT, 'tools/js-tiers.txt'), 'utf8').split('\n').filte
 
 const DOCS = path.join(ROOT, 'docs');
 const VIBE = {
-  'Instruments': ['mission', 'cockpit', 'radar', 'blueprint', 'pcb', 'observatory', 'seismograph', 'rack', 'nixie'],
+  'Instruments': ['mission', 'cockpit', 'radar', 'radarlive', 'blueprint', 'pcb', 'observatory', 'seismograph', 'rack', 'nixie'],
   'Paper & print': ['paper', 'newsprint', 'ledger', 'apothecary', 'sumie', 'topo', 'bauhaus', 'typewriter', 'chalkboard', 'botanical', 'letterpress'],
   'Retro tech': ['terminal', 'teletext', 'pixel', 'retro', 'handheld', 'cassette', 'synthwave', 'arcade'],
   'Modern & playful': ['obsidian', 'glass', 'aquarium', 'circadian', 'brutal', 'subway', 'atomic', 'greenhouse', 'terrazzo', 'lighthouse', 'tidepool', 'brutalist', 'origami', 'woodshop', 'kiln', 'ferrous'],

@@ -151,6 +151,10 @@ def render_png(stat):
     print('warning: could not render %s; create it by hand' % png)
 
 
+def live(slug):
+    return os.path.isfile(os.path.join(THEMES, 'luci-theme-' + slug, 'htdocs', 'luci-static', 'resources', slug, 'owt-live.js'))
+
+
 def sync():
     rows = read_tsv()
     slugs = [r[0] for r in rows]
@@ -166,7 +170,7 @@ def sync():
     newest = max(r[4] for r in rows)
     latest = [r for r in rows if r[4] == newest][:4]
     cells = ''.join('<td width="25%%" valign="top" align="center">\n<a href="themes/luci-theme-%s"><img src="docs/screenshots/%s-overview.jpg" alt="%s theme" width="100%%"></a><br>\n'
-                    '<b>%s</b><br><sub>%s</sub><br><sub><code>sh -s %s</code></sub>\n</td>\n' % (r[0], r[0], r[1], r[1], r[2], r[0]) for r in latest)
+                    '<b>%s</b><br><sub>%s</sub><br><sub><code>sh -s %s%s</code></sub>\n</td>\n' % (r[0], r[0], r[1], r[1], r[2], r[0], ' --js' if live(r[0]) else '') for r in latest)
     s, n = re.subn(r'<!-- GALLERY:START -->.*?<!-- GALLERY:END -->', lambda m: '<!-- GALLERY:START -->\n<table>\n<tr>\n' + cells + '</tr>\n</table>\n<sub>Released %s.</sub>\n<!-- GALLERY:END -->' % newest, s, flags=re.S); assert n == 1
     ordered = sorted(rows, key=lambda r: r[4], reverse=True)  # stable: newest batch first, tsv order inside a batch
     head = ['| Theme | Mode | Look | Install name | Preview |', '|---|---|---|---|---|']

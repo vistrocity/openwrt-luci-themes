@@ -12,7 +12,7 @@
  *   var stop = live.subscribe(function(data, state) { ... }, { interval: 3000 });
  *
  * state: 'loading' | 'live' | 'stale' (showing the last good data) | 'paused' (tab hidden)
- * data:  { system, traffic, clients, at } - a part is null when the router cannot supply it,
+ * data:  { system, traffic, radios, clients, at } - a part is null when the router cannot supply it,
  *        so hide that widget.
  *
  * Text from the network (hostnames) is untrusted. Put it on the page with textContent or an
@@ -28,6 +28,8 @@ var callSystemInfo = rpc.declare({ object: 'system', method: 'info', reject: tru
 var callDevices = rpc.declare({ object: 'network.device', method: 'status', reject: true });
 var callLeases = rpc.declare({ object: 'luci-rpc', method: 'getDHCPLeases', reject: true });
 var callAssoc = rpc.declare({ object: 'iwinfo', method: 'assoclist', params: [ 'device' ], expect: { results: [] }, reject: true });
+
+var callRadio = rpc.declare({ object: 'iwinfo', method: 'info', params: [ 'device' ], reject: true });
 
 var subscribers = [], data = null, lastGood = 0, timer = null, busy = false, listening = false;
 var previous = {}, history = [];
@@ -76,6 +78,13 @@ function parseTraffic(devices, now) {
 	return { device: name, down: down, up: up, history: history.slice() };
 }
 
+/* Only channel and band are kept; SSID, BSSID and the rest of the reply are dropped. */
+function parseRadio(name, reply) {
+	var info = (reply.ok && reply.value) || {}, mhz = Number(info.frequency) || 0;
+	var band = mhz >= 5925 ? '6' : mhz >= 4900 ? '5' : mhz >= 2400 ? '2.4' : null;
+	return { radio: clean(name), band: band, channel: Number(info.channel) || null };
+}
+
 function parseClients(radios, lists, leases) {
 	var byMac = {};
 	((leases && leases.dhcp_leases) || []).forEach(function(l) {
@@ -107,12 +116,16 @@ function collect() {
 		if (!system.ok && !devices.ok) throw new Error('router did not answer');
 		var devs = devices.ok ? (devices.value || {}) : {};
 		var radios = wirelessNames(devs);
-		return Promise.all(radios.map(function(r) { return settle(callAssoc(r)); })).then(function(lists) {
+		var assoc = Promise.all(radios.map(function(r) { return settle(callAssoc(r)); }));
+		var infos = Promise.all(radios.map(function(r) { return settle(callRadio(r)); }));
+		return Promise.all([ assoc, infos ]).then(function(both) {
+			var lists = both[0];
 			var now = Date.now();
 			var wifi = radios.length && lists.some(function(l) { return l.ok; });
 			return {
 				system: system.ok ? parseSystem(system.value) : null,
 				traffic: devices.ok ? parseTraffic(devs, now) : null,
+				radios: radios.map(function(r, i) { return parseRadio(r, both[1][i]); }),
 				clients: wifi ? parseClients(radios, lists, leases.ok ? leases.value : null) : null,
 				at: now
 			};

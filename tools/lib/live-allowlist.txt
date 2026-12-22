@@ -5,3 +5,4 @@ system info
 network.device status
 luci-rpc getDHCPLeases
 iwinfo assoclist
+iwinfo info

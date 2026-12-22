@@ -31,6 +31,7 @@ pcb	none
 pixel	none	
 rack	none	
 radar	none	
+radarlive	live	Draws connected Wi-Fi devices on a live radar (read-only).
 retro	none	
 seismograph	none	
 subway	none	

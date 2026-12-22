@@ -527,6 +527,18 @@ window.THEMES = [
   "js": "none",
   "jsNote": "",
   "clock": true
+ },
+ {
+  "slug": "radarlive",
+  "name": "RadarLive",
+  "mode": "Dark",
+  "vibe": "Instruments",
+  "blurb": "Radar with a live Wi-Fi scope on the overview: devices placed by signal, grouped by band. Reads router data, read-only.",
+  "date": "2026-12-22",
+  "sidebar": true,
+  "js": "live",
+  "jsNote": "Draws connected Wi-Fi devices on a live radar (read-only).",
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];

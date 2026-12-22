@@ -1,5 +1,6 @@
 // Mock LuCI pages (made-up data only) shared by make-previews.js and qa.js.
 const fs = require('fs'), path = require('path');
+const { liveScript } = require('./fixtures');
 const ROOT = path.resolve(__dirname, '../..');
 const bar = (t, pct) => `<div class="cbi-progressbar" title="${t}"><div style="width:${pct}%"></div></div>`;
 const row = (k, v) => `<div class="cbi-value"><label class="cbi-value-title">${k}</label><div class="cbi-value-field">${v}</div></div>`;
@@ -63,15 +64,16 @@ function themeInfo(t) {
 
 function pageHtml(t, page, tod) {
   const { dir, dm, clock, script, toggle } = themeInfo(t);
+  const live = page === 'overview' && !tod ? liveScript(dir, t) : '';
   return `<!doctype html><html lang="en" data-darkmode="${dm}"${tod ? ` data-tod="${tod}"` : ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="file://${dir}/htdocs/luci-static/${t}/cascade.css">
 <link rel="stylesheet" media="only screen and (max-width: 854px)" href="file://${dir}/htdocs/luci-static/${t}/mobile.css"></head>
-<body class="lang_en"><header><a class="brand" href="#">router</a>${toggle}<ul class="nav" id="topmenu">${nav(page === 'overview' ? 'Status' : 'System')}</ul>${clock}
+<body class="lang_en"${live ? ' data-page="admin-status-overview"' : ''}><header><a class="brand" href="#">router</a>${toggle}<ul class="nav" id="topmenu">${nav(page === 'overview' ? 'Status' : 'System')}</ul>${clock}
 <div id="indicators" class="pull-right"><span class="label notice">Refreshing</span></div></header>
 <div id="maincontent" class="container">${page === 'overview' ? overview : settings}</div>
 <footer><span>Powered by LuCI / OpenWrt 25.12.6</span></footer>
-${tod ? '' : `<script>${script}</script>`}</body></html>`;
+${tod ? '' : `<script>${script}</script>`}${live}</body></html>`;
 }
 
 module.exports = { ROOT, pageHtml, themeInfo };
