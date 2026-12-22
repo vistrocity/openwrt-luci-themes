@@ -25,7 +25,7 @@ On the router (SSH in as root):
 wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s aquarium
 ```
 
-Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`, `origami`, `woodshop`, `kiln`, `ferrous`, `radarlive`, `seismographlive`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
+Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`, `origami`, `woodshop`, `kiln`, `ferrous`, `radarlive`, `seismographlive`, `cockpitlive`, `nixielive`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
 
 ## Latest drop
 
@@ -39,6 +39,14 @@ Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `te
 <td width="25%" valign="top" align="center">
 <a href="themes/luci-theme-seismographlive"><img src="docs/screenshots/seismographlive-overview.jpg" alt="SeismographLive theme" width="100%"></a><br>
 <b>SeismographLive</b><br><sub>Light</sub><br><sub><code>sh -s seismographlive --js</code></sub>
+</td>
+<td width="25%" valign="top" align="center">
+<a href="themes/luci-theme-cockpitlive"><img src="docs/screenshots/cockpitlive-overview.jpg" alt="CockpitLive theme" width="100%"></a><br>
+<b>CockpitLive</b><br><sub>Dark</sub><br><sub><code>sh -s cockpitlive --js</code></sub>
+</td>
+<td width="25%" valign="top" align="center">
+<a href="themes/luci-theme-nixielive"><img src="docs/screenshots/nixielive-overview.jpg" alt="NixieLive theme" width="100%"></a><br>
+<b>NixieLive</b><br><sub>Dark</sub><br><sub><code>sh -s nixielive --js</code></sub>
 </td>
 </tr>
 </table>
@@ -54,18 +62,20 @@ A new batch ships every Friday.
 |---|---|---|---|---|
 | [RadarLive](themes/luci-theme-radarlive) | Dark | Radar with a live Wi-Fi scope on the overview: devices placed by signal, grouped by band. Reads router data, read-only. | `radarlive` | [overview](docs/screenshots/radarlive-overview.jpg) &middot; [settings](docs/screenshots/radarlive-settings.jpg) |
 | [SeismographLive](themes/luci-theme-seismographlive) | Light | Seismograph with a live traffic chart on the overview: download and upload over the last three minutes. Reads router data, read-only. | `seismographlive` | [overview](docs/screenshots/seismographlive-overview.jpg) &middot; [settings](docs/screenshots/seismographlive-settings.jpg) |
+| [CockpitLive](themes/luci-theme-cockpitlive) | Dark | Cockpit with live dials on the overview: download, upload, memory and load. Reads router data, read-only. | `cockpitlive` | [overview](docs/screenshots/cockpitlive-overview.jpg) &middot; [settings](docs/screenshots/cockpitlive-settings.jpg) |
+| [NixieLive](themes/luci-theme-nixielive) | Dark | Nixie with live tube readouts on the overview: traffic, memory, Wi-Fi devices and uptime. Reads router data, read-only. | `nixielive` | [overview](docs/screenshots/nixielive-overview.jpg) &middot; [settings](docs/screenshots/nixielive-settings.jpg) |
 | [Origami](themes/luci-theme-origami) | Light | Folded paper: creased facets, pastel washi tones, dog-eared cards | `origami` | [overview](docs/screenshots/origami-overview.jpg) &middot; [settings](docs/screenshots/origami-settings.jpg) |
 | [Woodshop](themes/luci-theme-woodshop) | Light | Workbench pegboard: pine grain, pencil-mark labels, tape-measure meters | `woodshop` | [overview](docs/screenshots/woodshop-overview.jpg) &middot; [settings](docs/screenshots/woodshop-settings.jpg) |
 | [Kiln](themes/luci-theme-kiln) | Light | Glazed ceramic tiles: speckled stoneware, cobalt drips, celadon, fired-clay footer | `kiln` | [overview](docs/screenshots/kiln-overview.jpg) &middot; [settings](docs/screenshots/kiln-settings.jpg) |
 | [Ferrous](themes/luci-theme-ferrous) | Dark | Foundry iron: dark cast plates, raised rivets, molten-orange lines, stencilled plate numbers | `ferrous` | [overview](docs/screenshots/ferrous-overview.jpg) &middot; [settings](docs/screenshots/ferrous-settings.jpg) |
-| [Arcade](themes/luci-theme-arcade) | Dark | Cabinet marquee: dark purple, neon tube outlines, a row of marquee bulbs and chunky pixel-style caps | `arcade` | [overview](docs/screenshots/arcade-overview.jpg) &middot; [settings](docs/screenshots/arcade-settings.jpg) |
-| [Letterpress](themes/luci-theme-letterpress) | Light | Deep-debossed ivory card stock: one colour of ink, ornamental double rules and wide-tracked capitals | `letterpress` | [overview](docs/screenshots/letterpress-overview.jpg) &middot; [settings](docs/screenshots/letterpress-settings.jpg) |
 
 <details>
 <summary><b>Show older themes</b></summary>
 
 | Theme | Mode | Look | Install name | Preview |
 |---|---|---|---|---|
+| [Arcade](themes/luci-theme-arcade) | Dark | Cabinet marquee: dark purple, neon tube outlines, a row of marquee bulbs and chunky pixel-style caps | `arcade` | [overview](docs/screenshots/arcade-overview.jpg) &middot; [settings](docs/screenshots/arcade-settings.jpg) |
+| [Letterpress](themes/luci-theme-letterpress) | Light | Deep-debossed ivory card stock: one colour of ink, ornamental double rules and wide-tracked capitals | `letterpress` | [overview](docs/screenshots/letterpress-overview.jpg) &middot; [settings](docs/screenshots/letterpress-settings.jpg) |
 | [Tidepool](themes/luci-theme-tidepool) | Light | Rock-pool calm: soft aqua gradients, pebble-shaped cards, wavy dividers and a wave-edge header | `tidepool` | [overview](docs/screenshots/tidepool-overview.jpg) &middot; [settings](docs/screenshots/tidepool-settings.jpg) |
 | [Brutalist](themes/luci-theme-brutalist) | Light | Raw poured concrete: formwork lines and tie holes, oversized mono type, hard offsets and hazard stripes | `brutalist` | [overview](docs/screenshots/brutalist-overview.jpg) &middot; [settings](docs/screenshots/brutalist-settings.jpg) |
 | [Greenhouse](themes/luci-theme-greenhouse) | Light | Victorian glasshouse: white iron mullions, condensation-green panes, terracotta pot accents and fern line art | `greenhouse` | [overview](docs/screenshots/greenhouse-overview.jpg) &middot; [settings](docs/screenshots/greenhouse-settings.jpg) |

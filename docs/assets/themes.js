@@ -551,6 +551,30 @@ window.THEMES = [
   "js": "live",
   "jsNote": "Draws download and upload on a live chart (read-only).",
   "clock": true
+ },
+ {
+  "slug": "cockpitlive",
+  "name": "CockpitLive",
+  "mode": "Dark",
+  "vibe": "Instruments",
+  "blurb": "Cockpit with live dials on the overview: download, upload, memory and load. Reads router data, read-only.",
+  "date": "2026-12-22",
+  "sidebar": false,
+  "js": "live",
+  "jsNote": "Draws live dials for traffic, memory and load (read-only).",
+  "clock": true
+ },
+ {
+  "slug": "nixielive",
+  "name": "NixieLive",
+  "mode": "Dark",
+  "vibe": "Instruments",
+  "blurb": "Nixie with live tube readouts on the overview: traffic, memory, Wi-Fi devices and uptime. Reads router data, read-only.",
+  "date": "2026-12-22",
+  "sidebar": false,
+  "js": "live",
+  "jsNote": "Shows traffic, memory and uptime on live tubes (read-only).",
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];

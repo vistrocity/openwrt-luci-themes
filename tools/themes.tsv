@@ -44,3 +44,5 @@ kiln	Kiln	Light	Glazed ceramic tiles: speckled stoneware, cobalt drips, celadon,
 ferrous	Ferrous	Dark	Foundry iron: dark cast plates, raised rivets, molten-orange lines, stencilled plate numbers	2026-12-18
 radarlive	RadarLive	Dark	Radar with a live Wi-Fi scope on the overview: devices placed by signal, grouped by band. Reads router data, read-only.	2026-12-22
 seismographlive	SeismographLive	Light	Seismograph with a live traffic chart on the overview: download and upload over the last three minutes. Reads router data, read-only.	2026-12-22
+cockpitlive	CockpitLive	Dark	Cockpit with live dials on the overview: download, upload, memory and load. Reads router data, read-only.	2026-12-22
+nixielive	NixieLive	Dark	Nixie with live tube readouts on the overview: traffic, memory, Wi-Fi devices and uptime. Reads router data, read-only.	2026-12-22

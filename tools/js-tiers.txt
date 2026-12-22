@@ -11,6 +11,7 @@ cassette	none
 chalkboard	none	
 circadian	light	Picks its palette from the time of day.
 cockpit	light	Reads the progress bars and turns them into dial gauges.
+cockpitlive	live	Draws live dials for traffic, memory and load (read-only).
 ferrous	none	
 glass	none	
 greenhouse	none	
@@ -23,6 +24,7 @@ mission	none
 neobrutalism	none	
 newsprint	none	
 nixie	none	
+nixielive	live	Shows traffic, memory and uptime on live tubes (read-only).
 observatory	none	
 obsidian	none	
 origami	none	
