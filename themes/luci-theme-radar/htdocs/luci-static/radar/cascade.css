@@ -3226,7 +3226,7 @@ footer a { color: var(--g); }
 	.sb-toggle:focus-visible + .sb-burger { outline: 2px solid var(--g2); outline-offset: 2px; }
 	header .nav { display: none !important; flex: 0 0 100%; max-height: 70vh; overflow-y: auto; border-top: 1px solid var(--ln); background: #030a05; padding: 6px 0; }
 	.sb-toggle:checked ~ .nav { display: block !important; }
-	header .hdr-clock, header .pull-right { display: none; }
+	header .hdr-clock { display: none; }
 	#maincontent { padding: 16px 12px 8px; }
 	.cbi-section { padding: 0 14px 12px; }
 	.cbi-section > h3 { margin: 0 -14px 10px; padding: 9px 14px; }
@@ -3244,4 +3244,13 @@ footer a { color: var(--g); }
 
 @media (prefers-reduced-motion: reduce) {
 	* { transition: none !important; animation: none !important; }
+}
+
+/* --- Status badges (Unsaved Changes, Refreshing) stay visible and clickable ---- */
+@media (max-width: 900px) {
+	header #indicators { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 6px; position: static; float: none; clear: both; margin: 0; padding: 0 0 4px; align-items: center; padding: 4px 8px; }
+}
+@media (max-width: 900px) {
+	header #indicators { flex-direction: row; flex-wrap: wrap; }
+	header #indicators [data-indicator] { display: inline-block; width: auto; flex: 0 0 auto; margin: 0; }
 }

@@ -3071,7 +3071,6 @@ footer a:hover { color: var(--t-accent); }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; position: relative; }
 header .nav { display: flex !important; flex-wrap: wrap; float: none; margin: 0; padding: 0; list-style: none; gap: 4px; }
 header .hdr-clock { margin-left: auto; }
-header #indicators { display: none !important; }
 header a.brand { display: block !important; float: none; position: relative; }
 #maincontent { max-width: 1040px; margin: 26px auto 12px; padding: 0 20px; }
 .cbi-section .cbi-section, .cbi-value > .cbi-section { background: none; border: 0; box-shadow: none; padding: 0; margin: 0; border-radius: 0; }
@@ -3177,5 +3176,16 @@ footer a { color: #1d5236; }
 /* --- Wide screens: the header lines up with the page --------------------------- */
 @media (min-width: 855px) {
 	header { padding-left: max(10px, calc(50% - 520px)); padding-right: max(10px, calc(50% - 520px)); }
+	header a.brand { margin-left: 0; }
+}
+
+/* --- Status badges (Unsaved Changes, Refreshing) stay visible and clickable ---- */
+header #indicators { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 854px) {
+	header #indicators { margin-left: auto; }
+}
+@media (max-width: 854px) {
+	header #indicators { flex-direction: row; flex-wrap: wrap; }
+	header #indicators [data-indicator] { display: inline-block; width: auto; flex: 0 0 auto; margin: 0; }
 	header a.brand { margin-left: 0; }
 }
