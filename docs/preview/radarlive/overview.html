@@ -319,6 +319,8 @@ function sectorsOf(radios) {
 function draw(plot, list, data) {
 	var sectors = sectorsOf(data.radios), count = sectors.list.length || 1, width = 360 / count;
 	plot.textContent = '';
+	/* labels sit above and below with one or two sectors; only three or more need room at the sides */
+	plot.setAttribute('viewBox', count > 2 ? '-185 -115 370 230' : '-118 -115 236 230');
 	list.textContent = '';
 	[ 32, 62, 92 ].forEach(function(r) { svg(plot, 'circle', { cx: 0, cy: 0, r: r, 'class': 'rl-ring' }); });
 	sectors.list.forEach(function(radio, i) {
@@ -334,7 +336,7 @@ function draw(plot, list, data) {
 		var name = c.name || 'unnamed ' + c.mac.slice(-5);
 		var p = point(i * width - 90 + width * (0.12 + 0.76 * spread(c.mac)), distance(c.signal));
 		var mbit = Math.max(c.rxRate, c.txRate) / 1000;
-		var dot = svg(plot, 'circle', { cx: p[0], cy: p[1], r: (2.5 + Math.min(1, mbit / 600) * 3.5).toFixed(1), 'class': 'rl-blip rl-r' + (i % 3) });
+		var dot = svg(plot, 'circle', { cx: p[0], cy: p[1], r: (3.8 + Math.min(1, mbit / 600) * 3.2).toFixed(1), 'class': 'rl-blip rl-r' + (i % 3) });
 		svg(dot, 'title', {}, name + ', ' + c.signal + ' dBm');
 
 		var row = make('li');
@@ -354,7 +356,7 @@ function mount(host) {
 	var body = make('div', 'rl-body');
 	var plot = document.createElementNS(NS, 'svg');
 	var list = make('ul', 'rl-list');
-	plot.setAttribute('viewBox', '-185 -115 370 230');
+	plot.setAttribute('viewBox', '-118 -115 236 230');
 	plot.setAttribute('class', 'rl-plot');
 	plot.setAttribute('role', 'img');
 	plot.setAttribute('aria-label', 'Radar of connected Wi-Fi devices; the same devices are listed beside it');

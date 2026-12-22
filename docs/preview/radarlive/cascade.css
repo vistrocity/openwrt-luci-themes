@@ -3253,7 +3253,7 @@ footer a { color: var(--g); }
 .rl-box[data-state="live"] .rl-state { color: var(--t-accent); border-color: var(--t-accent); }
 .rl-box[data-state="stale"] .rl-state { color: var(--t-warn); border-color: var(--t-warn); }
 .rl-box[data-state="stale"] .rl-body, .rl-box[data-state="paused"] .rl-body { opacity: .55; }
-.rl-body { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: center; }
+.rl-body { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 18px; align-items: center; }
 .rl-plot { display: block; width: 100%; height: auto; }
 .rl-ring { fill: none; stroke: var(--t-rule); stroke-width: 1; }
 .rl-hub { fill: var(--t-accent2); }
