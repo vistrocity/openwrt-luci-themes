@@ -12,7 +12,7 @@ const VIBE = {
   'Instruments': ['mission', 'cockpit', 'radar', 'blueprint', 'pcb', 'observatory', 'seismograph', 'rack', 'nixie'],
   'Paper & print': ['paper', 'newsprint', 'ledger', 'apothecary', 'sumie', 'topo', 'bauhaus', 'typewriter', 'chalkboard', 'botanical', 'letterpress'],
   'Retro tech': ['terminal', 'teletext', 'pixel', 'retro', 'handheld', 'cassette', 'synthwave', 'arcade'],
-  'Modern & playful': ['obsidian', 'glass', 'aquarium', 'circadian', 'brutal', 'subway', 'atomic', 'greenhouse', 'terrazzo', 'lighthouse', 'tidepool', 'brutalist', 'origami', 'woodshop', 'kiln', 'ferrous'],
+  'Modern & playful': ['obsidian', 'glass', 'aquarium', 'circadian', 'brutal', 'subway', 'atomic', 'greenhouse', 'terrazzo', 'lighthouse', 'tidepool', 'brutalist', 'origami', 'woodshop', 'kiln', 'ferrous', 'postal', 'moss', 'sundial', 'lantern'],
 };
 const vibeOf = s => Object.keys(VIBE).find(k => VIBE[k].includes(s)) || 'Modern & playful';
 
