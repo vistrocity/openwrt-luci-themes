@@ -17,10 +17,6 @@ Empty. The next batch comes from the Proposed ideas below once approved.
 
 | # | Slug | Idea |
 |---|------|------|
-| 25 | postal | Airmail parcels: kraft paper, twine, perforated stamp edges, red-and-blue chevron borders (original marks only) |
-| 26 | moss | Forest floor: deep mossy greens, bark-brown rails, soft lichen texture, rounded stone cards |
-| 27 | sundial | Sun-bleached stone: pale limestone, gnomon-line dividers, etched Roman-style numerals, warm shadows |
-| 28 | lantern | Paper lantern night market: ink-black sky, glowing rice-paper panels, bamboo-frame borders, warm amber glow |
 | 29 | aqueduct | Roman waterworks: travertine arches, channel-line dividers, flowing-water meters, weathered-stone cards |
 | 30 | vellum | Illuminated manuscript: parchment, ruled margins, red-ink initials, gilded rules and ribbon bookmarks |
 | 31 | sodium | Sodium street-lamp night: amber-on-black, lamp-glow halos, wet-asphalt cards, road-marking dividers |
@@ -46,4 +42,5 @@ Batch 4 (Fri 27 Nov 2026): seismograph, apothecary, atomic, observatory.
 Batch 5 (Fri 4 Dec 2026): greenhouse, terrazzo, lighthouse, botanical.
 Batch 6 (Fri 11 Dec 2026): arcade, letterpress, tidepool, brutalist.
 Batch 7 (Fri 18 Dec 2026): origami, woodshop, kiln, ferrous.
+Batch 8 (Fri 25 Dec 2026): postal, moss, sundial, lantern.
 Launch (Tue 27 Oct): the original 16.

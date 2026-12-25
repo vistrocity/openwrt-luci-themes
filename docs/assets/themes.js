@@ -439,6 +439,46 @@ window.THEMES = [
   "date": "2026-12-18",
   "sidebar": false,
   "clock": true
+ },
+ {
+  "slug": "postal",
+  "name": "Postal",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Airmail parcels: kraft paper, perforated stamp labels, red-and-blue chevron borders, postmark logo",
+  "date": "2026-12-25",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "moss",
+  "name": "Moss",
+  "mode": "Dark",
+  "vibe": "Modern & playful",
+  "blurb": "Forest floor: deep mossy greens, bark-brown rails, lichen speckle, rounded stone cards",
+  "date": "2026-12-25",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "sundial",
+  "name": "Sundial",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Sun-bleached limestone: long warm shadows, gnomon-line dividers, etched Roman numerals, ruler meters",
+  "date": "2026-12-25",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "lantern",
+  "name": "Lantern",
+  "mode": "Dark",
+  "vibe": "Modern & playful",
+  "blurb": "Night-market paper lanterns: ink-black sky, glowing rice-paper panels, bamboo frames, warm amber glow",
+  "date": "2026-12-25",
+  "sidebar": false,
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];
