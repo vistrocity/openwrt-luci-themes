@@ -25,7 +25,7 @@ On the router (SSH in as root):
 wget -qO- https://raw.githubusercontent.com/vistrocity/openwrt-luci-themes/main/install.sh | sh -s aquarium
 ```
 
-Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`, `origami`, `woodshop`, `kiln`, `ferrous`, `postal`, `moss`, `sundial`, `lantern`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
+Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `teletext`, `aquarium`, `obsidian`, `glass`, `mission`, `terminal`, `synthwave`, `pixel`, `circadian`, `neobrutalism`, `paper`, `retro`, `sumie`, `topo`, `handheld`, `nixie`, `subway`, `chalkboard`, `ledger`, `bauhaus`, `cockpit`, `cassette`, `radar`, `newsprint`, `typewriter`, `pcb`, `seismograph`, `apothecary`, `atomic`, `observatory`, `greenhouse`, `terrazzo`, `lighthouse`, `botanical`, `arcade`, `letterpress`, `tidepool`, `brutalist`, `origami`, `woodshop`, `kiln`, `ferrous`, `postal`, `moss`, `sundial`, `lantern`, `aqueduct`, `vellum`, `sodium`, `quilt`<!-- NAMES:END -->. Then hard-refresh the browser (Ctrl+Shift+R). The theme also shows up under **System > System > Language and Style**.
 
 ## Latest drop
 
@@ -33,24 +33,24 @@ Swap `aquarium` for any theme name: <!-- NAMES:START -->`rack`, `blueprint`, `te
 <table>
 <tr>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-postal"><img src="docs/screenshots/postal-overview.jpg" alt="Postal theme" width="100%"></a><br>
-<b>Postal</b><br><sub>Light</sub><br><sub><code>sh -s postal</code></sub>
+<a href="themes/luci-theme-aqueduct"><img src="docs/screenshots/aqueduct-overview.jpg" alt="Aqueduct theme" width="100%"></a><br>
+<b>Aqueduct</b><br><sub>Light</sub><br><sub><code>sh -s aqueduct</code></sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-moss"><img src="docs/screenshots/moss-overview.jpg" alt="Moss theme" width="100%"></a><br>
-<b>Moss</b><br><sub>Dark</sub><br><sub><code>sh -s moss</code></sub>
+<a href="themes/luci-theme-vellum"><img src="docs/screenshots/vellum-overview.jpg" alt="Vellum theme" width="100%"></a><br>
+<b>Vellum</b><br><sub>Light</sub><br><sub><code>sh -s vellum</code></sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-sundial"><img src="docs/screenshots/sundial-overview.jpg" alt="Sundial theme" width="100%"></a><br>
-<b>Sundial</b><br><sub>Light</sub><br><sub><code>sh -s sundial</code></sub>
+<a href="themes/luci-theme-sodium"><img src="docs/screenshots/sodium-overview.jpg" alt="Sodium theme" width="100%"></a><br>
+<b>Sodium</b><br><sub>Dark</sub><br><sub><code>sh -s sodium</code></sub>
 </td>
 <td width="25%" valign="top" align="center">
-<a href="themes/luci-theme-lantern"><img src="docs/screenshots/lantern-overview.jpg" alt="Lantern theme" width="100%"></a><br>
-<b>Lantern</b><br><sub>Dark</sub><br><sub><code>sh -s lantern</code></sub>
+<a href="themes/luci-theme-quilt"><img src="docs/screenshots/quilt-overview.jpg" alt="Quilt theme" width="100%"></a><br>
+<b>Quilt</b><br><sub>Light</sub><br><sub><code>sh -s quilt</code></sub>
 </td>
 </tr>
 </table>
-<sub>Released 2026-12-25.</sub>
+<sub>Released 2027-01-01.</sub>
 <!-- GALLERY:END -->
 
 A new batch ships every Friday.
@@ -60,20 +60,24 @@ A new batch ships every Friday.
 <!-- LIST:START -->
 | Theme | Mode | Look | Install name | Preview |
 |---|---|---|---|---|
+| [Aqueduct](themes/luci-theme-aqueduct) | Light | Roman waterworks: travertine blocks, an arch-cut header, water-channel dividers and flowing-water meters | `aqueduct` | [overview](docs/screenshots/aqueduct-overview.jpg) &middot; [settings](docs/screenshots/aqueduct-settings.jpg) |
+| [Vellum](themes/luci-theme-vellum) | Light | Illuminated manuscript: ruled parchment with a red margin, red-ink initials, gilded rules and ribbon bookmarks | `vellum` | [overview](docs/screenshots/vellum-overview.jpg) &middot; [settings](docs/screenshots/vellum-settings.jpg) |
+| [Sodium](themes/luci-theme-sodium) | Dark | Sodium street-lamp night: amber on black, lamp-glow halos, wet-asphalt cards and road-marking dividers | `sodium` | [overview](docs/screenshots/sodium-overview.jpg) &middot; [settings](docs/screenshots/sodium-settings.jpg) |
+| [Quilt](themes/luci-theme-quilt) | Light | Patchwork quilt: stitched seams, fabric-print panels, running-stitch meters and button-style toggles | `quilt` | [overview](docs/screenshots/quilt-overview.jpg) &middot; [settings](docs/screenshots/quilt-settings.jpg) |
 | [Postal](themes/luci-theme-postal) | Light | Airmail parcels: kraft paper, perforated stamp labels, red-and-blue chevron borders, postmark logo | `postal` | [overview](docs/screenshots/postal-overview.jpg) &middot; [settings](docs/screenshots/postal-settings.jpg) |
 | [Moss](themes/luci-theme-moss) | Dark | Forest floor: deep mossy greens, bark-brown rails, lichen speckle, rounded stone cards | `moss` | [overview](docs/screenshots/moss-overview.jpg) &middot; [settings](docs/screenshots/moss-settings.jpg) |
 | [Sundial](themes/luci-theme-sundial) | Light | Sun-bleached limestone: long warm shadows, gnomon-line dividers, etched Roman numerals, ruler meters | `sundial` | [overview](docs/screenshots/sundial-overview.jpg) &middot; [settings](docs/screenshots/sundial-settings.jpg) |
 | [Lantern](themes/luci-theme-lantern) | Dark | Night-market paper lanterns: ink-black sky, glowing rice-paper panels, bamboo frames, warm amber glow | `lantern` | [overview](docs/screenshots/lantern-overview.jpg) &middot; [settings](docs/screenshots/lantern-settings.jpg) |
-| [Origami](themes/luci-theme-origami) | Light | Folded paper: creased facets, pastel washi tones, dog-eared cards | `origami` | [overview](docs/screenshots/origami-overview.jpg) &middot; [settings](docs/screenshots/origami-settings.jpg) |
-| [Woodshop](themes/luci-theme-woodshop) | Light | Workbench pegboard: pine grain, pencil-mark labels, tape-measure meters | `woodshop` | [overview](docs/screenshots/woodshop-overview.jpg) &middot; [settings](docs/screenshots/woodshop-settings.jpg) |
-| [Kiln](themes/luci-theme-kiln) | Light | Glazed ceramic tiles: speckled stoneware, cobalt drips, celadon, fired-clay footer | `kiln` | [overview](docs/screenshots/kiln-overview.jpg) &middot; [settings](docs/screenshots/kiln-settings.jpg) |
-| [Ferrous](themes/luci-theme-ferrous) | Dark | Foundry iron: dark cast plates, raised rivets, molten-orange lines, stencilled plate numbers | `ferrous` | [overview](docs/screenshots/ferrous-overview.jpg) &middot; [settings](docs/screenshots/ferrous-settings.jpg) |
 
 <details>
 <summary><b>Show older themes</b></summary>
 
 | Theme | Mode | Look | Install name | Preview |
 |---|---|---|---|---|
+| [Origami](themes/luci-theme-origami) | Light | Folded paper: creased facets, pastel washi tones, dog-eared cards | `origami` | [overview](docs/screenshots/origami-overview.jpg) &middot; [settings](docs/screenshots/origami-settings.jpg) |
+| [Woodshop](themes/luci-theme-woodshop) | Light | Workbench pegboard: pine grain, pencil-mark labels, tape-measure meters | `woodshop` | [overview](docs/screenshots/woodshop-overview.jpg) &middot; [settings](docs/screenshots/woodshop-settings.jpg) |
+| [Kiln](themes/luci-theme-kiln) | Light | Glazed ceramic tiles: speckled stoneware, cobalt drips, celadon, fired-clay footer | `kiln` | [overview](docs/screenshots/kiln-overview.jpg) &middot; [settings](docs/screenshots/kiln-settings.jpg) |
+| [Ferrous](themes/luci-theme-ferrous) | Dark | Foundry iron: dark cast plates, raised rivets, molten-orange lines, stencilled plate numbers | `ferrous` | [overview](docs/screenshots/ferrous-overview.jpg) &middot; [settings](docs/screenshots/ferrous-settings.jpg) |
 | [Arcade](themes/luci-theme-arcade) | Dark | Cabinet marquee: dark purple, neon tube outlines, a row of marquee bulbs and chunky pixel-style caps | `arcade` | [overview](docs/screenshots/arcade-overview.jpg) &middot; [settings](docs/screenshots/arcade-settings.jpg) |
 | [Letterpress](themes/luci-theme-letterpress) | Light | Deep-debossed ivory card stock: one colour of ink, ornamental double rules and wide-tracked capitals | `letterpress` | [overview](docs/screenshots/letterpress-overview.jpg) &middot; [settings](docs/screenshots/letterpress-settings.jpg) |
 | [Tidepool](themes/luci-theme-tidepool) | Light | Rock-pool calm: soft aqua gradients, pebble-shaped cards, wavy dividers and a wave-edge header | `tidepool` | [overview](docs/screenshots/tidepool-overview.jpg) &middot; [settings](docs/screenshots/tidepool-settings.jpg) |

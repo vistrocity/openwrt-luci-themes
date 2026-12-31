@@ -479,6 +479,46 @@ window.THEMES = [
   "date": "2026-12-25",
   "sidebar": false,
   "clock": true
+ },
+ {
+  "slug": "aqueduct",
+  "name": "Aqueduct",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Roman waterworks: travertine blocks, an arch-cut header, water-channel dividers and flowing-water meters",
+  "date": "2027-01-01",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "vellum",
+  "name": "Vellum",
+  "mode": "Light",
+  "vibe": "Paper & print",
+  "blurb": "Illuminated manuscript: ruled parchment with a red margin, red-ink initials, gilded rules and ribbon bookmarks",
+  "date": "2027-01-01",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "sodium",
+  "name": "Sodium",
+  "mode": "Dark",
+  "vibe": "Modern & playful",
+  "blurb": "Sodium street-lamp night: amber on black, lamp-glow halos, wet-asphalt cards and road-marking dividers",
+  "date": "2027-01-01",
+  "sidebar": false,
+  "clock": true
+ },
+ {
+  "slug": "quilt",
+  "name": "Quilt",
+  "mode": "Light",
+  "vibe": "Modern & playful",
+  "blurb": "Patchwork quilt: stitched seams, fabric-print panels, running-stitch meters and button-style toggles",
+  "date": "2027-01-01",
+  "sidebar": false,
+  "clock": true
  }
 ];
 window.VIBES = ["Instruments","Paper & print","Retro tech","Modern & playful"];
